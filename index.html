@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<!-- v1.2.9 -->
+<!-- v1.2.10 -->
 
 <html lang="en">
 <head>
@@ -1121,7 +1121,7 @@ body.dark{
       <div class="fg"><label class="fl">Week starts on</label><div class="cwrap" id="prof-wk"></div></div>
       <div class="fg" style="margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--paper3);display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.9</span></div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.10</span></div>
           <div style="font-size:11px;color:var(--ink3)">Tap if you don't see new updates on your iPhone</div>
         </div>
         <button class="btn btns" onclick="forceAppUpdate()" style="font-size:12px;padding:7px 12px">🔄 Force Update</button>
@@ -1271,7 +1271,7 @@ body.dark{
 </div>
 
 <script>
-var APP_VERSION = '1.2.9';
+var APP_VERSION = '1.2.10';
 // ── CACHE NUKE: clears stale SW + caches, one-time reload on version upgrade ─
 (function(){
   if(typeof window==='undefined')return;
@@ -9741,92 +9741,6 @@ function executeNaturalCommand(rawText){
       setNlFeedback('success',msg,function(){
         stockQty(targetItem.id,qty,'Undo');
       });
-      return;
-    }else{
-      var errMsg='❓ Could not find "'+cleaned+'" in stock. Tap Stock to add it or speak "Add '+cleaned+' to stock".';
-      showToast('Could not find stock item matching "'+cleaned+'"');
-      setNlFeedback('error',errMsg);
-      return;
-    }
-  }
-
-  // B. Stock Addition / Restock
-  var isAddStock=/(to freezer|to cupboard|to pantry|to snack|to stock|into freezer|into cupboard)/i.test(text)||/^(add|restock|bought|stock up on|freeze)\s+/i.test(text);
-  if(isAddStock){
-    var targetSec='snack';
-    if(text.indexOf('freezer')>=0||text.indexOf('freeze')>=0)targetSec='freezer';
-    else if(text.indexOf('cupboard')>=0||text.indexOf('meal')>=0)targetSec='meal';
-    else if(text.indexOf('baby')>=0)targetSec='baby';
-
-    var addClean=text.replace(/^(add|restock|bought|stock up on|freeze|store)\s+/i,'')
-                     .replace(/\s+(to freezer|to cupboard|to pantry|to snack|to stock|into freezer|into cupboard)$/i,'').trim();
-    var addQtyMatch=addClean.match(/^(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+/i);
-    var addQty=1;
-    if(addQtyMatch){
-      addQty=parseWordNumber(addQtyMatch[1]);
-      addClean=addClean.slice(addQtyMatch[0].length).trim();
-    }
-    addClean=addClean.replace(/^(packs? of|bars? of|cans? of|tins? of|bottles? of)\s+/i,'').trim();
-
-    var existingMatches=findSimilarStockItems(addClean);
-    if(existingMatches.length){
-      var exItem=existingMatches[0];
-      var matchedAddVar=null;
-      if(exItem.variants && exItem.variants.length){
-        var alLower=addClean.toLowerCase();
-        matchedAddVar=exItem.variants.find(function(v){
-          var vl=v.name.toLowerCase();
-          return alLower.indexOf(vl)>=0 || vl.indexOf(alLower)>=0;
-        });
-      }
-      if(matchedAddVar){
-        stockVariantQty(exItem.id, matchedAddVar.id, addQty, 'Restocked');
-        recordFrequentCommand('add '+addQty+' '+exItem.name+' - '+matchedAddVar.name+' to stock');
-        var msg='✓ Added '+addQty+' × '+exItem.name+' ('+matchedAddVar.name+', '+(exItem.qty+addQty)+' in '+stockSectionName(exItem.section)+')';
-        showToast(msg,function(){
-          stockVariantQty(exItem.id, matchedAddVar.id, -addQty, 'Undo');
-        });
-        setNlFeedback('success',msg,function(){
-          stockVariantQty(exItem.id, matchedAddVar.id, -addQty, 'Undo');
-        });
-        return;
-      }
-      stockQty(exItem.id,addQty,'Restocked');
-      recordFrequentCommand('add '+addQty+' '+exItem.name+' to stock');
-      var newTotal=exItem.qty+addQty;
-      var msg='✓ Added '+addQty+' × '+exItem.name+' ('+newTotal+' in '+stockSectionName(exItem.section)+')';
-      showToast(msg,function(){
-        stockQty(exItem.id,-addQty,'Undo');
-      });
-      setNlFeedback('success',msg,function(){
-        stockQty(exItem.id,-addQty,'Undo');
-      });
-      return;
-    }else{
-      var newStItem=normaliseStockItem({
-        id:newId('stock'),
-        name:addClean.charAt(0).toUpperCase()+addClean.slice(1),
-        section:targetSec,
-        qty:addQty,
-        type:'staple',
-        updatedAt:Date.now(),
-        updatedBy:fbCfg.who||'Someone'
-      });
-      stockItems.push(newStItem);
-      persist('stockItems',{type:'update',item:newStItem});
-      recordFrequentCommand('add '+addQty+' '+newStItem.name+' to stock');
-      renderStock();renderDashboard();
-      var msg='✓ Created '+newStItem.name+' ('+addQty+' in '+stockSectionName(targetSec)+')';
-      showToast(msg);
-      setNlFeedback('success',msg,function(){
-        deleteStockItem(newStItem.id);
-      });
-    }
-    return;
-  }
-
-  // C. Shopping Extras
-  var isShop=/^(buy|need|get|pick up|add)\s+/i.test(text)||/to (shopping|list)/i.test(text);
       return;
     }else{
       var errMsg='❓ Could not find "'+cleaned+'" in stock. Tap Stock to add it or speak "Add '+cleaned+' to stock".';
