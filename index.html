@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<!-- v1.2.10 -->
+<!-- v1.2.11 -->
 
 <html lang="en">
 <head>
@@ -597,53 +597,6 @@ body.dark{
       </div>
       <div id="stock-list"></div>
     </div>
-    <div class="overlay" id="modal-import">
-      <div class="sheet">
-      <div class="sh"></div><div class="s-title">Import Recipe</div>
-      <div class="s-body"><div class="sec-sub">Import from a URL, photo, or paste text — powered by Gemini AI</div>
-      <div class="itab-row">
-        <button class="itab on" id="itab-url" onclick="switchIT('url')">🔗 URL</button>
-        <button class="itab" id="itab-img" onclick="switchIT('image')">📷 Photo</button>
-        <button class="itab" id="itab-paste" onclick="switchIT('paste')">📋 Paste</button>
-      </div>
-      <!-- URL -->
-      <div id="ip-url">
-        <div class="url-wrap">
-          <label class="fl">Paste a recipe URL</label>
-          <div style="display:flex;gap:8px;margin-bottom:10px"><input class="fi" id="url-input" placeholder="https://…" style="flex:1"/><button class="btn btns btnp" id="url-extract-btn" onclick="importURL()">✨ Extract</button></div>
-          <div style="font-size:12px;color:var(--ink3)">BBC Good Food, Delicious, AllRecipes, TikTok, Instagram and most recipe sites</div>
-          <div style="margin-top:8px;font-size:12px;color:var(--ink3)">Powered by Gemini · <button onclick="showAPIKeyPrompt()" style="background:none;border:none;color:var(--sage);font-size:12px;cursor:pointer;padding:0;font-family:inherit">Change API key</button></div>
-        </div>
-        <div style="display:none"><button id="url-copy-btn"></button><textarea id="json-paste-url"></textarea><button id="url-json-btn"></button></div>
-      </div>
-      <!-- IMAGE -->
-      <div id="ip-img" style="display:none">
-        <input type="file" id="img-file" accept="image/*" multiple style="display:none" onchange="handleImg(event)"/>
-        <div class="upload-zone" id="upload-zone-el" onclick="gr('img-file').click()"><div class="upload-icon">📷</div><div style="font-size:14px;color:var(--ink2);margin-bottom:4px">Tap to take photo or choose image(s)</div><div style="font-size:12px;color:var(--ink3)">Recipe books, printed recipes, screenshots · Select 1 or more photos</div></div>
-        <div id="img-preview" style="display:none;margin-top:12px"></div>
-        <div style="display:none"><textarea id="json-paste-img"></textarea><button id="img-json-btn"></button></div>
-      </div>
-      <!-- PASTE TEXT -->
-      <div id="ip-paste" style="display:none">
-        <div style="background:#010101;border-radius:var(--r);padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start">
-          <div style="font-size:26px;flex-shrink:0">🎵</div>
-          <div>
-            <div style="font-size:12px;font-weight:600;color:#fff;margin-bottom:4px">Importing from TikTok?</div>
-            <div style="font-size:12px;color:#aaa;line-height:1.6"><strong style="color:#fff">Option 1:</strong> Tap <em>...</em> on the video → <em>Copy description</em>, paste below.<br><strong style="color:#fff">Option 2:</strong> Tap Share → Copy link, use the 🔗 URL tab.<br><strong style="color:#fff">Option 3:</strong> Watch and type/paste the recipe text below.</div>
-          </div>
-        </div>
-        <div class="url-wrap">
-          <label class="fl">Paste TikTok description or recipe text</label>
-          <textarea class="fi" id="paste-text" placeholder="Paste TikTok description, recipe text, ingredients list…&#10;&#10;Hashtags and emojis are cleaned up automatically." style="height:150px;resize:none"></textarea>
-          <button class="btn btns btnp" id="paste-extract-btn" onclick="importFromText()" style="width:100%;margin-top:10px">✨ Extract Recipe</button>
-        </div>
-        <div style="display:none"><textarea id="json-paste-text"></textarea><button id="text-json-btn"></button></div>
-      </div>
-      <div id="import-loading" style="display:none;margin-top:16px"><div class="ai-thinking"><div class="ai-spin">🤖</div><div style="font-size:14px;font-weight:500;margin-bottom:4px">Reading recipe…</div><div style="font-size:12px;color:var(--ink2)">Extracting ingredients and steps</div></div></div>
-      <div id="import-result" style="margin-top:16px"></div></div>
-      <div class="s-foot"><button class="btn" onclick="closeM('modal-import')">Close</button></div>
-      </div>
-    </div>
   </div>
   <nav class="bottom-nav">
     <button class="nav-item active" id="nav-dashboard" onclick="showTab('dashboard')"><span class="nav-icon">⌂</span>Home</button>
@@ -697,6 +650,57 @@ body.dark{
       </div>
     </div>
     <div class="s-foot"><button class="btn btnf" onclick="closeM('modal-quick-actions')">Close</button></div>
+  </div>
+</div>
+
+<!-- IMPORT RECIPE -->
+<div class="overlay" id="modal-import">
+  <div class="sheet">
+    <div class="sh"></div><div class="s-title">Import Recipe</div>
+    <div class="s-body">
+      <div class="sec-sub">Import from a URL, photo, or paste text — powered by Gemini AI</div>
+      <div class="itab-row">
+        <button class="itab on" id="itab-url" onclick="switchIT('url')">🔗 URL</button>
+        <button class="itab" id="itab-img" onclick="switchIT('image')">📷 Photo</button>
+        <button class="itab" id="itab-paste" onclick="switchIT('paste')">📋 Paste</button>
+      </div>
+      <!-- URL -->
+      <div id="ip-url">
+        <div class="url-wrap">
+          <label class="fl">Paste a recipe URL</label>
+          <div style="display:flex;gap:8px;margin-bottom:10px"><input class="fi" id="url-input" placeholder="https://…" style="flex:1"/><button class="btn btns btnp" id="url-extract-btn" onclick="importURL()">✨ Extract</button></div>
+          <div style="font-size:12px;color:var(--ink3)">BBC Good Food, Delicious, AllRecipes, TikTok, Instagram and most recipe sites</div>
+          <div style="margin-top:8px;font-size:12px;color:var(--ink3)">Powered by Gemini · <button onclick="showAPIKeyPrompt()" style="background:none;border:none;color:var(--sage);font-size:12px;cursor:pointer;padding:0;font-family:inherit">Change API key</button></div>
+        </div>
+        <div style="display:none"><button id="url-copy-btn"></button><textarea id="json-paste-url"></textarea><button id="url-json-btn"></button></div>
+      </div>
+      <!-- IMAGE -->
+      <div id="ip-img" style="display:none">
+        <input type="file" id="img-file" accept="image/*" multiple style="display:none" onchange="handleImg(event)"/>
+        <div class="upload-zone" id="upload-zone-el" onclick="gr('img-file').click()"><div class="upload-icon">📷</div><div style="font-size:14px;color:var(--ink2);margin-bottom:4px">Tap to take photo or choose image(s)</div><div style="font-size:12px;color:var(--ink3)">Recipe books, printed recipes, screenshots · Select 1 or more photos</div></div>
+        <div id="img-preview" style="display:none;margin-top:12px"></div>
+        <div style="display:none"><textarea id="json-paste-img"></textarea><button id="img-json-btn"></button></div>
+      </div>
+      <!-- PASTE TEXT -->
+      <div id="ip-paste" style="display:none">
+        <div style="background:#010101;border-radius:var(--r);padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start">
+          <div style="font-size:26px;flex-shrink:0">🎵</div>
+          <div>
+            <div style="font-size:12px;font-weight:600;color:#fff;margin-bottom:4px">Importing from TikTok?</div>
+            <div style="font-size:12px;color:#aaa;line-height:1.6"><strong style="color:#fff">Option 1:</strong> Tap <em>...</em> on the video → <em>Copy description</em>, paste below.<br><strong style="color:#fff">Option 2:</strong> Tap Share → Copy link, use the 🔗 URL tab.<br><strong style="color:#fff">Option 3:</strong> Watch and type/paste the recipe text below.</div>
+          </div>
+        </div>
+        <div class="url-wrap">
+          <label class="fl">Paste TikTok description or recipe text</label>
+          <textarea class="fi" id="paste-text" placeholder="Paste TikTok description, recipe text, ingredients list…&#10;&#10;Hashtags and emojis are cleaned up automatically." style="height:150px;resize:none"></textarea>
+          <button class="btn btns btnp" id="paste-extract-btn" onclick="importFromText()" style="width:100%;margin-top:10px">✨ Extract Recipe</button>
+        </div>
+        <div style="display:none"><textarea id="json-paste-text"></textarea><button id="text-json-btn"></button></div>
+      </div>
+      <div id="import-loading" style="display:none;margin-top:16px"><div class="ai-thinking"><div class="ai-spin">🤖</div><div style="font-size:14px;font-weight:500;margin-bottom:4px">Reading recipe…</div><div style="font-size:12px;color:var(--ink2)">Extracting ingredients and steps</div></div></div>
+      <div id="import-result" style="margin-top:16px"></div>
+    </div>
+    <div class="s-foot"><button class="btn" onclick="closeM('modal-import')">Close</button></div>
   </div>
 </div>
 
@@ -1121,7 +1125,7 @@ body.dark{
       <div class="fg"><label class="fl">Week starts on</label><div class="cwrap" id="prof-wk"></div></div>
       <div class="fg" style="margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--paper3);display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.10</span></div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.11</span></div>
           <div style="font-size:11px;color:var(--ink3)">Tap if you don't see new updates on your iPhone</div>
         </div>
         <button class="btn btns" onclick="forceAppUpdate()" style="font-size:12px;padding:7px 12px">🔄 Force Update</button>
@@ -1271,7 +1275,7 @@ body.dark{
 </div>
 
 <script>
-var APP_VERSION = '1.2.10';
+var APP_VERSION = '1.2.11';
 // ── CACHE NUKE: clears stale SW + caches, one-time reload on version upgrade ─
 (function(){
   if(typeof window==='undefined')return;
@@ -1286,10 +1290,12 @@ var APP_VERSION = '1.2.10';
     return Promise.all([p1,p2]);
   }
   doNuke().then(function(){
-    try{localStorage.setItem('cache-nuked',CURRENT);sessionStorage.setItem('cache-nuked',CURRENT);}catch(e){}
+    try{localStorage.setItem('cache-nuked',CURRENT);}catch(e){}
+    try{sessionStorage.setItem('cache-nuked',CURRENT);}catch(e){}
     window.location.reload(true);
   }).catch(function(){
-    try{localStorage.setItem('cache-nuked',CURRENT);sessionStorage.setItem('cache-nuked',CURRENT);}catch(e){}
+    try{localStorage.setItem('cache-nuked',CURRENT);}catch(e){}
+    try{sessionStorage.setItem('cache-nuked',CURRENT);}catch(e){}
   });
 })();
 // ────────────────────────────────────────────────────────────────────────────
@@ -1454,6 +1460,7 @@ var dismissedShopItems={};
 var extraItems=[];
 var recipeDeletes={};
 var recipeImages={};
+var deletedRecipeImages={};
 var userAllergens=[];var userDiet=null;
 var aCuisine='Any';var aDiet='Any';
 var amDay=DAYS[0];var amRecipe=null;var amType='Dinner';var amMode='recipe';var amIngN=0;
@@ -1560,6 +1567,13 @@ function recipesForState(list){
     var copy=cloneRecipe(normaliseRecipe(r));
     var id=recipeKey(copy);
     if(id&&copy.image)recipeImages[id]=copy.image;
+    delete copy.image;
+    return copy;
+  });
+}
+function recipesWithoutImages(list){
+  return (Array.isArray(list)?list:[]).map(function(r){
+    var copy=cloneRecipe(r);
     delete copy.image;
     return copy;
   });
@@ -1790,7 +1804,7 @@ function buildSharedState(ts){
   };
 }
 function saveSharedLocal(){
-  saveL('recipes',recipes);
+  saveL('recipes',recipesWithoutImages(recipes));
   saveL('recipeDeletes',recipeDeletes);
   saveL('recipeImages',recipeImages);
   saveL('plan',plan);
@@ -1910,8 +1924,15 @@ function ensureFBCfgWorkspace(cfg){
 }
 function publishRecipeImages(){
   if(!fbConn||!fbRef)return;
-  recipeImages=Object.assign({},recipeImages,recipeImagesFrom(recipes));
-  if(Object.keys(recipeImages).length)fbRef.child('recipeImages').update(cleanForFirebase(recipeImages));
+  var nextImgs=recipeImagesFrom(recipes);
+  var patch={};
+  Object.keys(nextImgs).forEach(function(k){patch[k]=nextImgs[k];delete deletedRecipeImages[k];});
+  Object.keys(deletedRecipeImages).forEach(function(k){if(!nextImgs[k])patch[k]=null;});
+  recipeImages=nextImgs;
+  if(Object.keys(patch).length){
+    fbRef.child('recipeImages').update(cleanForFirebase(patch));
+    deletedRecipeImages={};
+  }
   saveL('recipeImages',recipeImages);
 }
 function applyRecipeImages(imgs){
@@ -1919,7 +1940,7 @@ function applyRecipeImages(imgs){
   recipeImages=imgs;
   recipes=attachRecipeImages(recipes,false);
   saveL('recipeImages',recipeImages);
-  saveL('recipes',recipes);
+  saveL('recipes',recipesWithoutImages(recipes));
   renderAll();
 }
 function loadRemoteRecipeImages(){
@@ -2658,7 +2679,12 @@ function persist(changedKey, changedDateKey){
   if(sharedKeys.indexOf(changedKey)>=0)saveL('sharedDirty',Date.now());
   if(changedKey==='recipes')saveL('recipesTs',Date.now());
   if(changedKey==='plan'&&changedDateKey)touchPlanDate(changedDateKey);
-  if(changedKey==='recipes')recipeImages=recipeImagesFrom(recipes);
+  if(changedKey==='recipes'){
+    var nextImgs=recipeImagesFrom(recipes);
+    Object.keys(recipeImages||{}).forEach(function(k){if(!nextImgs[k])deletedRecipeImages[k]=true;});
+    Object.keys(nextImgs).forEach(function(k){delete deletedRecipeImages[k];});
+    recipeImages=nextImgs;
+  }
   if(changedKey==='plan'){
     if(changedDateKey){
       var cleaned=normalisePlanObject((function(){var p={};p[changedDateKey]=plan[changedDateKey]||[];return p;})());
@@ -2669,7 +2695,7 @@ function persist(changedKey, changedDateKey){
     }
     planMeta=cleanPlanMeta(planMeta);
   }
-  saveL('recipes',recipes);
+  saveL('recipes',recipesWithoutImages(recipes));
   saveL('recipeDeletes',recipeDeletes);
   saveL('recipeImages',recipeImages);
   saveL('plan',plan);
@@ -2719,7 +2745,9 @@ function normaliseIds(data){
 function loadPersisted(){
   var r=loadL('recipes');if(r&&r.length){var nd=normaliseIds({recipes:r,plan:{}});recipes=nd.recipes;}
   var ri=loadL('recipeImages');if(ri&&typeof ri==='object'&&!Array.isArray(ri))recipeImages=ri;
-  recipes=attachRecipeImages(recipes);
+  var legacyImgs=recipeImagesFrom(recipes);
+  if(Object.keys(legacyImgs).length)recipeImages=Object.assign({},legacyImgs,recipeImages);
+  recipes=attachRecipeImages(recipes,true);
   var rd=loadL('recipeDeletes');if(rd)recipeDeletes=normaliseStampMap(rd);
   var p=loadL('plan');if(p){var nd2=normaliseIds({recipes:[],plan:p});plan=nd2.plan;}
   var pm=loadL('planMeta');if(pm)planMeta=cleanPlanMeta(pm);
@@ -3029,8 +3057,9 @@ function showTab(n){
   document.body.classList.toggle('tab-non-home',n!=='dashboard');
   gr('main-content').scrollTop=0;
   if(n==='dashboard')renderDashboard();
+  if(n==='planner')renderPlanner();
   if(n==='shopping')renderShop();
-  if(n==='recipes'){renderCF();renderDF();renderRGrid();}
+  if(n==='recipes'){renderCravingFilters();renderCollFilters();renderCF();renderDF();renderRGrid();}
   if(n==='stock')renderStock();
 }
 function openQuickActions(){
@@ -4313,7 +4342,9 @@ function makeRCard(r){
     if(r.time){var tChip=document.createElement('div');tChip.className='rc-time-chip';tChip.textContent=formatCookTime(r.time,'short');imgMeta.appendChild(tChip);}
     imgWrap.appendChild(imgMeta);card.appendChild(imgWrap);
   }
-  var nm=document.createElement('div');nm.className='rc-name';nm.textContent=(cuisineFlag&&!r.image?cuisineFlag+' ':'')+r.name;card.appendChild(nm);
+  if(!r.image){
+    var nm=document.createElement('div');nm.className='rc-name';nm.textContent=(cuisineFlag?cuisineFlag+' ':'')+r.name;card.appendChild(nm);
+  }
   var metaParts=[r.cuisine,formatCookTime(r.time),'serves '+(r.servings||4),r.ingredients.length+' ingredients'];
   if(r.steps&&r.steps.length)metaParts.push(r.steps.length+' steps');
   var meta=document.createElement('div');meta.className='rc-meta';meta.textContent=metaParts.join(' - ');card.appendChild(meta);
@@ -4325,7 +4356,7 @@ function makeRCard(r){
   }
   if(r.lastCooked){var lc=document.createElement('div');lc.className='last-cooked';lc.textContent='Last cooked: '+fmtDate(r.lastCooked);card.appendChild(lc);}
   var rColls=collections.filter(function(c){return(c.recipes||[]).indexOf(r.id)>=0;});
-  if(rColls.length){var ct=document.createElement('div');ct.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px';rColls.forEach(function(c){var ch=document.createElement('span');ch.style.cssText='font-size:10px;background:var(--warm-p);color:#6b4c1e;border-radius:10px;padding:2px 7px;font-weight:500';ch.textContent='📁 '+c.name;ct.appendChild(ch);});card.appendChild(ct);}
+  if(rColls.length){var ct=document.createElement('div');ct.style.cssText='display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px';rColls.forEach(function(c){var ch=document.createElement('span');ch.style.cssText='font-size:10px;background:var(--warm-p);color:var(--warm-t);border-radius:10px;padding:2px 7px;font-weight:500';ch.textContent='📁 '+c.name;ct.appendChild(ch);});card.appendChild(ct);}
   if(r.notes){var rn=document.createElement('div');rn.className='rn-box';rn.textContent='📝 '+r.notes;card.appendChild(rn);}
   if(r.source_book||r.source_page){var src=document.createElement('div');src.className='rc-source';src.textContent='Book: '+(r.source_book||'')+(r.source_page?' p.'+r.source_page:'');card.appendChild(src);}
   if(r.source_url){var ul=document.createElement('a');ul.href=r.source_url;ul.target='_blank';ul.rel='noopener';ul.style.cssText='font-size:12px;color:var(--sage);display:block;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%';ul.textContent='🔗 '+r.source_url.replace(/^https?:\/\//,'').replace(/\/$/,'').substring(0,60);card.appendChild(ul);}
@@ -6545,7 +6576,8 @@ function openAddRecipe(pf){
   if(pf&&pf.cuisine)try{sel.value=pf.cuisine;}catch(e){}
   nrDiets=pf&&pf.diets?pf.diets.slice():[];nrAllergens=pf&&pf.allergens?pf.allergens.slice():[];nrAppliances=pf&&pf.appliances?pf.appliances.slice():[];
   renderNRD();renderNRA();renderNRApps();renderNRStars();gr('nr-ings').innerHTML='';gr('nr-steps').innerHTML='';ingN=0;stepN=0;
-  renderNRImg(pf&&pf.image?pf.image:'');
+  nrImgB64=pf&&pf.image?pf.image:'';
+  renderNRImg(nrImgB64);
   if(pf&&pf.ingredients&&pf.ingredients.length)pf.ingredients.forEach(function(i){addIR(i.name,i.qty,i.unit);});
   else{addIR();addIR();addIR();}
   if(pf&&pf.steps&&pf.steps.length)pf.steps.forEach(function(s){addSR(s);});
@@ -6646,6 +6678,7 @@ function handleNRImg(e){
     img.src=ev.target.result;
   };
   reader.readAsDataURL(file);
+  e.target.value='';
 }
 function renderNRImg(b64){
   var wrap=gr('nr-img-wrap');var btn=gr('nr-img-btn');
@@ -7315,7 +7348,7 @@ function submitQuickNewVariant(){
   showToast('✓ Added '+name+' ('+qty+')');
 }
 
-function resizeImageFile(file,cb){
+function resizeStockImageFile(file,cb){
   if(!file)return;
   var reader=new FileReader();
   reader.onload=function(ev){
@@ -7332,7 +7365,7 @@ function resizeImageFile(file,cb){
   };
   reader.readAsDataURL(file);
 }
-function handleStockImg(e){var file=e.target.files[0];if(!file)return;resizeImageFile(file,function(b64){stockImgB64=b64;renderStockImg(b64);});}
+function handleStockImg(e){var file=e.target.files[0];if(!file)return;resizeStockImageFile(file,function(b64){stockImgB64=b64;renderStockImg(b64);});e.target.value='';}
 function renderStockImg(b64){
   var wrap=gr('st-img-wrap');if(!wrap)return;
   if(!b64){wrap.innerHTML='';return;}
@@ -7611,19 +7644,19 @@ function openStockViewModal(id){
   html+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px;background:rgba(255,255,255,0.06);padding:12px;border-radius:var(--rs)">';
   
   // Make Time
-  html+='<div><div style="font-size:11px;color:#a0b4a0;text-transform:uppercase;letter-spacing:0.5px">Make / Reheat</div><div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px">⏱️ '+(item.makeTime?escHtml(item.makeTime):'Quick prep')+'</div></div>';
+  html+='<div><div style="font-size:11px;color:var(--hero-sub);text-transform:uppercase;letter-spacing:0.5px">Make / Reheat</div><div style="font-size:14px;font-weight:700;color:#fff;margin-top:2px">⏱️ '+(item.makeTime?escHtml(item.makeTime):'Quick prep')+'</div></div>';
   
   // Portions / Quantity with live stepper
-  html+='<div><div style="font-size:11px;color:#a0b4a0;text-transform:uppercase;letter-spacing:0.5px">Portions Left</div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><button class="srv-btn" onclick="stockQty(\''+escHtml(item.id)+'\',-1);openStockViewModal(\''+escHtml(item.id)+'\')">-</button><span style="font-size:15px;font-weight:700;color:'+(isLow?'var(--warm)':'#fff')+'">'+item.qty+'</span><button class="srv-btn" onclick="stockQty(\''+escHtml(item.id)+'\',1);openStockViewModal(\''+escHtml(item.id)+'\')">+</button></div></div>';
+  html+='<div><div style="font-size:11px;color:var(--hero-sub);text-transform:uppercase;letter-spacing:0.5px">Portions Left</div><div style="display:flex;align-items:center;gap:6px;margin-top:2px"><button class="srv-btn" onclick="stockQty(\''+escHtml(item.id)+'\',-1);openStockViewModal(\''+escHtml(item.id)+'\')">-</button><span style="font-size:15px;font-weight:700;color:'+(isLow?'var(--warm)':'#fff')+'">'+item.qty+'</span><button class="srv-btn" onclick="stockQty(\''+escHtml(item.id)+'\',1);openStockViewModal(\''+escHtml(item.id)+'\')">+</button></div></div>';
   
   // Use by / Expiry
   if(expText){
-    html+='<div><div style="font-size:11px;color:#a0b4a0;text-transform:uppercase;letter-spacing:0.5px">Use By</div><div style="font-size:13px;font-weight:600;color:'+(isStockExpiring(item)?'var(--warm)':'#fff')+';margin-top:2px">📅 '+escHtml(expText)+'</div></div>';
+    html+='<div><div style="font-size:11px;color:var(--hero-sub);text-transform:uppercase;letter-spacing:0.5px">Use By</div><div style="font-size:13px;font-weight:600;color:'+(isStockExpiring(item)?'var(--warm)':'#fff')+';margin-top:2px">📅 '+escHtml(expText)+'</div></div>';
   }
   
   // Usual target
   if(item.targetQty!==null){
-    html+='<div><div style="font-size:11px;color:#a0b4a0;text-transform:uppercase;letter-spacing:0.5px">Usual Target</div><div style="font-size:13px;font-weight:600;color:#fff;margin-top:2px">🎯 '+item.targetQty+' portions</div></div>';
+    html+='<div><div style="font-size:11px;color:var(--hero-sub);text-transform:uppercase;letter-spacing:0.5px">Usual Target</div><div style="font-size:13px;font-weight:600;color:#fff;margin-top:2px">🎯 '+item.targetQty+' portions</div></div>';
   }
   
   html+='</div>'; // End metrics grid
@@ -7632,7 +7665,7 @@ function openStockViewModal(id){
   if(isFreezer){
     html+='<div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--rs);padding:10px 12px;margin-top:12px">';
     html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">';
-    html+='<span style="font-size:11px;color:#a0b4a0;text-transform:uppercase;letter-spacing:0.5px">🧊 Freezer Drawer Location</span>';
+    html+='<span style="font-size:11px;color:var(--hero-sub);text-transform:uppercase;letter-spacing:0.5px">🧊 Freezer Drawer Location</span>';
     html+='<span style="font-size:12px;font-weight:700;color:#fff">'+(item.freezerDrawer?(freezerDrawerIcon(item.freezerDrawer)+' '+freezerDrawerName(item.freezerDrawer)):'Not assigned')+'</span>';
     html+='</div>';
     html+='<div style="display:flex;gap:6px;flex-wrap:wrap">';
@@ -7651,7 +7684,7 @@ function openStockViewModal(id){
     var numBags = item.bags.length;
     html+='<div style="background:rgba(255,255,255,0.08);padding:12px 14px;border-radius:var(--rs);margin-top:12px;border:1px solid rgba(255,255,255,0.12)">';
     html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">';
-    html+='<span style="font-size:11px;color:#a0b4a0;text-transform:uppercase;letter-spacing:0.5px">🥔 Bag / Bulk Stock</span>';
+    html+='<span style="font-size:11px;color:var(--hero-sub);text-transform:uppercase;letter-spacing:0.5px">🥔 Bag / Bulk Stock</span>';
     html+='<span style="font-size:13px;font-weight:700;color:#fff">Total: <span style="color:var(--sage)">'+totBags+'</span> '+((totBags===1)?'bag':'bags')+'</span>';
     html+='</div>';
 
@@ -9342,541 +9375,10 @@ function releaseCookWakeLock(){
   }
 }
 
-// 6. Natural Language & Voice Input Parser
-function nlInputChanged(){
-  var inp=gr('nl-input');
-  var clr=gr('nl-clear-btn');
-  if(clr)clr.style.display=(inp&&inp.value.trim().length>0)?'block':'none';
-}
-
-function clearNlInput(){
-  var inp=gr('nl-input');
-  if(inp){
-    inp.value='';
-    inp.focus();
-  }
-  nlInputChanged();
-}
-
-function setNlFeedback(type,message,undoFn){
-  var box=gr('nl-feedback');
-  var txt=gr('nl-feedback-txt');
-  var btn=gr('nl-feedback-btn');
-  if(!box||!txt)return;
-  box.className='voice-feedback '+type;
-  txt.textContent=message;
-  if(undoFn){
-    btn.style.display='block';
-    btn.textContent='Undo';
-    btn.onclick=function(){
-      undoFn();
-      setNlFeedback('success','✓ Undone');
-    };
-  }else{
-    btn.style.display='none';
-    btn.onclick=null;
-  }
-  if(type!=='listening'){
-    setTimeout(function(){
-      if(box.classList.contains(type)){
-        box.className='voice-feedback';
-      }
-    },8000);
-  }
-}
-
-function applyNlSuggestion(cmd){
-  var inp=gr('nl-input');
-  if(inp){
-    inp.value=cmd;
-    nlInputChanged();
-  }
-  executeNaturalCommand(cmd);
-}
-
-function recordFrequentCommand(rawText){
-  if(!rawText || typeof rawText !== 'string') return;
-  var cmd = rawText.trim().replace(/^[🎙⚡]\s*|["']/g, '').trim();
-  if(!cmd || cmd.length < 3) return;
-  
-  var norm = cmd.toLowerCase();
-  if(!Array.isArray(frequentCommands)) frequentCommands = [];
-  var found = frequentCommands.find(function(c){
-    return c && c.cmd && c.cmd.toLowerCase() === norm;
-  });
-  
-  if(found){
-    found.count = (found.count || 1) + 1;
-    found.lastUsed = Date.now();
-  } else {
-    frequentCommands.push({
-      cmd: cmd,
-      count: 1,
-      lastUsed: Date.now()
-    });
-  }
-  
-  frequentCommands.sort(function(a, b){
-    return (b.count || 0) - (a.count || 0) || (b.lastUsed || 0) - (a.lastUsed || 0);
-  });
-  frequentCommands = frequentCommands.slice(0, 20);
-  
-  saveL('frequentCommands', frequentCommands);
-  renderFrequentCommandChips();
-}
-
-function getTopFrequentCommands(){
-  var list = [];
-  var seen = {};
-
-  // 1. User's actual most used commands
-  (Array.isArray(frequentCommands) ? frequentCommands : []).slice()
-    .sort(function(a, b){ return (b.count || 0) - (a.count || 0) || (b.lastUsed || 0) - (a.lastUsed || 0); })
-    .forEach(function(item){
-      if(!item || !item.cmd) return;
-      var key = item.cmd.trim().toLowerCase();
-      if(!seen[key]){
-        seen[key] = true;
-        var cleanCmd = item.cmd.trim();
-        var capLabel = cleanCmd.charAt(0).toUpperCase() + cleanCmd.slice(1);
-        list.push({ cmd: cleanCmd, label: item.label || capLabel, count: item.count || 1 });
-      }
-    });
-
-  // 2. Supplement from user's actual inventory (popular snacks)
-  if(list.length < 4){
-    var snacks = stockItems.map(normaliseStockItem).filter(function(i){
-      return i.section === 'snack' || i.type.toLowerCase().indexOf('snack') >= 0;
-    });
-    snacks.forEach(function(s){
-      var cmd = 'used 1 ' + s.name.toLowerCase();
-      var key = cmd.toLowerCase();
-      if(!seen[key] && list.length < 4){
-        seen[key] = true;
-        list.push({ cmd: cmd, label: 'Used 1 ' + s.name, count: 0 });
-      }
-    });
-  }
-
-  // 3. Supplement with low stock restock commands
-  if(list.length < 4){
-    var low = stockItems.map(normaliseStockItem).filter(isStockLow);
-    low.forEach(function(l){
-      var cmd = 'buy ' + l.name.toLowerCase();
-      var key = cmd.toLowerCase();
-      if(!seen[key] && list.length < 4){
-        seen[key] = true;
-        list.push({ cmd: cmd, label: 'Buy ' + l.name, count: 0 });
-      }
-    });
-  }
-
-  // 4. Default fallbacks if brand new app
-  var defaults = [
-    { cmd: 'used 1 chocolate bar', label: 'Used 1 chocolate bar' },
-    { cmd: 'add 1 chocolate bar to stock', label: 'Add 1 chocolate bar to stock' },
-    { cmd: 'buy milk and bread', label: 'Buy milk & bread' },
-    { cmd: 'used 1 snack', label: 'Used 1 snack' }
-  ];
-
-  defaults.forEach(function(d){
-    var key = d.cmd.toLowerCase();
-    if(!seen[key] && list.length < 4){
-      seen[key] = true;
-      list.push(d);
-    }
-  });
-
-  return list.slice(0, 4);
-}
-
-function renderFrequentCommandChips(){
-  var el = gr('voice-suggestions');
-  if(!el) return;
-  var topCmds = getTopFrequentCommands();
-  if(!topCmds.length){
-    el.innerHTML = '';
-    return;
-  }
-  el.innerHTML = topCmds.map(function(item){
-    var cleanCmd = item.cmd.replace(/"/g, '&quot;');
-    var escapedCmd = cleanCmd.replace(/'/g, "\\'");
-    var label = item.label || item.cmd;
-    return '<button class="voice-sug-chip" onclick="applyNlSuggestion(\'' + escapedCmd + '\')">⚡ "' + escHtml(label) + '"</button>';
-  }).join('');
-}
-
-var isSpeechListening = false;
-var speechRec = null;
-var speechTimeoutTimer = null;
-
-function stopSpeechSession(){
-  if(speechTimeoutTimer){
-    clearTimeout(speechTimeoutTimer);
-    speechTimeoutTimer = null;
-  }
-  isSpeechListening = false;
-  var btn = gr('nl-mic-btn'); if(btn) btn.classList.remove('listening');
-  var hub = gr('voice-hub'); if(hub) hub.classList.remove('listening');
-  if(speechRec){
-    try { speechRec.stop(); } catch(e) {}
-    try { speechRec.abort(); } catch(e) {}
-    speechRec = null;
-  }
-}
-
-function initSpeechRecognition(){
-  var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!Speech) return null;
-  var sr = new Speech();
-  sr.continuous = false;
-  sr.interimResults = false;
-  sr.lang = 'en-GB';
-  
-  sr.onstart = function(){
-    isSpeechListening = true;
-    var btn = gr('nl-mic-btn'); if(btn) btn.classList.add('listening');
-    var hub = gr('voice-hub'); if(hub) hub.classList.add('listening');
-    setNlFeedback('listening', '🎙 Listening... Speak your command (e.g. "Add 1 chocolate bar to stock")');
-    showToast('🎙 Listening... speak now');
-    
-    // Auto-stop after 8 seconds of listening to release iOS mic hardware
-    if(speechTimeoutTimer) clearTimeout(speechTimeoutTimer);
-    speechTimeoutTimer = setTimeout(function(){
-      if(isSpeechListening){
-        stopSpeechSession();
-        setNlFeedback('error', 'Listening timed out. Tap 🎙 to speak again.');
-      }
-    }, 8000);
-  };
-  
-  sr.onresult = function(e){
-    if(speechTimeoutTimer) clearTimeout(speechTimeoutTimer);
-    var text = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) ? e.results[0][0].transcript : '';
-    
-    // Explicitly stop and abort immediately on iOS to release microphone session
-    stopSpeechSession();
-
-    if(text){
-      var inp = gr('nl-input');
-      if(inp){
-        inp.value = text;
-        nlInputChanged();
-      }
-      executeNaturalCommand(text);
-      setTimeout(function(){
-        if(inp && inp.value === text){
-          inp.value = '';
-          nlInputChanged();
-        }
-      }, 1200);
-    }
-  };
-  
-  sr.onerror = function(e){
-    if(speechTimeoutTimer) clearTimeout(speechTimeoutTimer);
-    stopSpeechSession();
-    if(e && e.error && e.error !== 'no-speech' && e.error !== 'aborted'){
-      setNlFeedback('error', 'Microphone error: ' + (e.error || 'Could not hear speech. Try typing above.'));
-      showToast('Microphone error: ' + (e.error || 'could not hear'));
-    } else if(e && e.error === 'no-speech'){
-      setNlFeedback('error', 'No speech detected. Tap 🎙 to try again.');
-    }
-  };
-  
-  sr.onend = function(){
-    if(speechTimeoutTimer) clearTimeout(speechTimeoutTimer);
-    stopSpeechSession();
-  };
-  
-  return sr;
-}
-
-function toggleVoiceInput(){
-  if(isSpeechListening){
-    stopSpeechSession();
-    showToast('Microphone stopped');
-    return;
-  }
-  
-  // Re-instantiate a clean SpeechRecognition instance on iOS WebKit
-  stopSpeechSession();
-  speechRec = initSpeechRecognition();
-
-  if(!speechRec){
-    setNlFeedback('error', 'Voice recognition is not supported on this browser — type your command in the box above.');
-    showToast('Voice not supported — type in the box instead');
-    var inp = gr('nl-input'); if(inp) inp.focus();
-    return;
-  }
-  
-  try {
-    speechRec.start();
-  } catch(e) {
-    stopSpeechSession();
-    setNlFeedback('error', 'Could not access microphone. Please check iOS permissions.');
-    showToast('Could not start microphone');
-  }
-}
-
-// Ensure microphone hardware is immediately released if user switches apps or tabs
-document.addEventListener('visibilitychange', function(){
-  if(document.hidden && isSpeechListening){
-    stopSpeechSession();
-  }
-});
-window.addEventListener('pagehide', function(){
-  if(isSpeechListening){
-    stopSpeechSession();
-  }
-});
-function nlKD(e){if(e.key==='Enter'){e.preventDefault();runNaturalCommand();}}
-function runNaturalCommand(){
-  var inp=gr('nl-input');if(!inp)return;
-  var text=inp.value.trim();if(!text)return;
-  executeNaturalCommand(text);
-  inp.value='';
-  nlInputChanged();
-}
+// Shared quantity-word parser (used by Stock Notes import)
 function parseWordNumber(w){
   var map={'a':1,'an':1,'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10,'half a dozen':6,'dozen':12};
   return map[w.toLowerCase()]||parseInt(w,10)||1;
-}
-function findSimilarStockItems(query,excludeId){
-  if(!query||!stockItems.length)return [];
-  var pool=stockItems.map(normaliseStockItem).filter(function(i){
-    return !excludeId || String(i.id)!==String(excludeId);
-  });
-  var q=String(query).toLowerCase().trim();
-  var qClean=cleanIngredientName(q);
-  var qWords=qClean.split(/\s+/).filter(Boolean);
-  var qStems=qWords.map(stemWord);
-  
-  // 1. Exact match (name or cleaned name)
-  var exact=pool.filter(function(i){
-    var n=String(i.name||'').toLowerCase().trim();
-    var nClean=cleanIngredientName(n);
-    return n===q || nClean===q || n===qClean || nClean===qClean;
-  });
-  if(exact.length)return exact;
-
-  // 2. Substring match
-  var substr=pool.filter(function(i){
-    var n=String(i.name||'').toLowerCase().trim();
-    var nClean=cleanIngredientName(n);
-    return n.indexOf(q)>=0 || q.indexOf(n)>=0 || nClean.indexOf(qClean)>=0 || qClean.indexOf(nClean)>=0;
-  });
-  if(substr.length)return substr;
-
-  // 3. Word & Stem intersection
-  if(qWords.length){
-    var scored=pool.map(function(i){
-      var n=String(i.name||'').toLowerCase().trim();
-      var nClean=cleanIngredientName(n);
-      var nWords=nClean.split(/\s+/).filter(Boolean);
-      var nStems=nWords.map(stemWord);
-      var score=0;
-      qStems.forEach(function(w){
-        if(w.length>2 && (nStems.indexOf(w)>=0 || n.indexOf(w)>=0))score+=2;
-      });
-      qWords.forEach(function(w){
-        if(w.length>2 && n.indexOf(w)>=0)score++;
-      });
-      return {item:i,score:score};
-    }).filter(function(x){return x.score>0;});
-    scored.sort(function(a,b){return b.score-a.score;});
-    if(scored.length)return scored.map(function(x){return x.item;});
-  }
-
-  return [];
-}
-function executeNaturalCommand(rawText){
-  if(!rawText||!rawText.trim())return;
-  var text=rawText.trim().toLowerCase();
-  
-  // A. Stock Decrement
-  var isDec=/^(remove|used|use|ate|eat|drank|drink|had|minus|take)\s+/i.test(text)||/\s+(from storage|from cupboard|from freezer|from stock|out of stock)$/i.test(text);
-  if(isDec){
-    var cleaned=text.replace(/^(remove|used|use|ate|eat|drank|drink|had|minus|take)\s+/i,'')
-                    .replace(/\s+(from storage|from cupboard|from freezer|from stock|out of stock)$/i,'').trim();
-    var qtyMatch=cleaned.match(/^(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+/i);
-    var qty=1;
-    if(qtyMatch){
-      qty=parseWordNumber(qtyMatch[1]);
-      cleaned=cleaned.slice(qtyMatch[0].length).trim();
-    }
-    cleaned=cleaned.replace(/^(pack of|packs of|bar of|bars of|can of|cans of|tin of|tins of|bottle of|bottles of)\s+/i,'').trim();
-    
-    var matches=findSimilarStockItems(cleaned);
-    if(matches.length){
-      var targetItem=matches[0];
-      var prevQty=targetItem.qty;
-      var matchedVar=null;
-      if(targetItem.variants && targetItem.variants.length){
-        var clLower=cleaned.toLowerCase();
-        matchedVar=targetItem.variants.find(function(v){
-          var vl=v.name.toLowerCase();
-          return clLower.indexOf(vl)>=0 || vl.indexOf(clLower)>=0;
-        });
-      }
-      if(matchedVar){
-        stockVariantQty(targetItem.id, matchedVar.id, -qty, 'Voice/Quick command');
-        recordFrequentCommand('used '+qty+' '+targetItem.name+' - '+matchedVar.name);
-        var msg='✓ Used '+qty+' × '+targetItem.name+' ('+matchedVar.name+', '+(targetItem.qty-qty)+' total left)';
-        showToast(msg,function(){
-          stockVariantQty(targetItem.id, matchedVar.id, qty, 'Undo');
-        });
-        setNlFeedback('success',msg,function(){
-          stockVariantQty(targetItem.id, matchedVar.id, qty, 'Undo');
-        });
-        return;
-      }
-      stockQty(targetItem.id,-qty,'Voice/Quick command');
-      recordFrequentCommand('used '+qty+' '+targetItem.name);
-      var leftQty=Math.max(0,prevQty-qty);
-      var msg='✓ Used '+qty+' × '+targetItem.name+' ('+leftQty+' left)';
-      showToast(msg,function(){
-        stockQty(targetItem.id,qty,'Undo');
-      });
-      setNlFeedback('success',msg,function(){
-        stockQty(targetItem.id,qty,'Undo');
-      });
-      return;
-    }else{
-      var errMsg='❓ Could not find "'+cleaned+'" in stock. Tap Stock to add it or speak "Add '+cleaned+' to stock".';
-      showToast('Could not find stock item matching "'+cleaned+'"');
-      setNlFeedback('error',errMsg);
-      return;
-    }
-  }
-
-  // B. Stock Addition / Restock
-  var isAddStock=/(to freezer|to cupboard|to pantry|to snack|to stock|into freezer|into cupboard)/i.test(text)||/^(add|restock|bought|stock up on|freeze)\s+/i.test(text);
-  if(isAddStock){
-    var targetSec='snack';
-    if(text.indexOf('freezer')>=0||text.indexOf('freeze')>=0)targetSec='freezer';
-    else if(text.indexOf('cupboard')>=0||text.indexOf('meal')>=0)targetSec='meal';
-    else if(text.indexOf('baby')>=0)targetSec='baby';
-
-    var addClean=text.replace(/^(add|restock|bought|stock up on|freeze|store)\s+/i,'')
-                     .replace(/\s+(to freezer|to cupboard|to pantry|to snack|to stock|into freezer|into cupboard)$/i,'').trim();
-    var addQtyMatch=addClean.match(/^(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+/i);
-    var addQty=1;
-    if(addQtyMatch){
-      addQty=parseWordNumber(addQtyMatch[1]);
-      addClean=addClean.slice(addQtyMatch[0].length).trim();
-    }
-    addClean=addClean.replace(/^(packs? of|bars? of|cans? of|tins? of|bottles? of)\s+/i,'').trim();
-
-    var existingMatches=findSimilarStockItems(addClean);
-    if(existingMatches.length){
-      var exItem=existingMatches[0];
-      var matchedAddVar=null;
-      if(exItem.variants && exItem.variants.length){
-        var alLower=addClean.toLowerCase();
-        matchedAddVar=exItem.variants.find(function(v){
-          var vl=v.name.toLowerCase();
-          return alLower.indexOf(vl)>=0 || vl.indexOf(alLower)>=0;
-        });
-      }
-      if(matchedAddVar){
-        stockVariantQty(exItem.id, matchedAddVar.id, addQty, 'Restocked');
-        recordFrequentCommand('add '+addQty+' '+exItem.name+' - '+matchedAddVar.name+' to stock');
-        var msg='✓ Added '+addQty+' × '+exItem.name+' ('+matchedAddVar.name+', '+(exItem.qty+addQty)+' in '+stockSectionName(exItem.section)+')';
-        showToast(msg,function(){
-          stockVariantQty(exItem.id, matchedAddVar.id, -addQty, 'Undo');
-        });
-        setNlFeedback('success',msg,function(){
-          stockVariantQty(exItem.id, matchedAddVar.id, -addQty, 'Undo');
-        });
-        return;
-      }
-      stockQty(exItem.id,addQty,'Restocked');
-      recordFrequentCommand('add '+addQty+' '+exItem.name+' to stock');
-      var newTotal=exItem.qty+addQty;
-      var msg='✓ Added '+addQty+' × '+exItem.name+' ('+newTotal+' in '+stockSectionName(exItem.section)+')';
-      showToast(msg,function(){
-        stockQty(exItem.id,-addQty,'Undo');
-      });
-      setNlFeedback('success',msg,function(){
-        stockQty(exItem.id,-addQty,'Undo');
-      });
-      return;
-    }else{
-      var newStItem=normaliseStockItem({
-        id:newId('stock'),
-        name:addClean.charAt(0).toUpperCase()+addClean.slice(1),
-        section:targetSec,
-        qty:addQty,
-        type:'staple',
-        updatedAt:Date.now(),
-        updatedBy:fbCfg.who||'Someone'
-      });
-      stockItems.push(newStItem);
-      persist('stockItems',{type:'update',item:newStItem});
-      recordFrequentCommand('add '+addQty+' '+newStItem.name+' to stock');
-      renderStock();renderDashboard();
-      var msg='✓ Created '+newStItem.name+' ('+addQty+' in '+stockSectionName(targetSec)+')';
-      showToast(msg);
-      setNlFeedback('success',msg,function(){
-        deleteStockItem(newStItem.id);
-      });
-    }
-    return;
-  }
-
-  // C. Shopping Extras
-  var isShop=/^(buy|need|get|pick up|add)\s+/i.test(text)||/to (shopping|list)/i.test(text);
-  if(isShop||text.indexOf(',')>=0||text.indexOf(' and ')>=0){
-    var shopClean=text.replace(/^(buy|need|get|pick up|add)\s+/i,'')
-                      .replace(/\s+(to shopping|to list|to the shopping list)$/i,'').trim();
-    var rawItems=shopClean.split(/,|\band\b/i).map(function(s){return s.trim();}).filter(Boolean);
-    var addedExtras=[];
-    rawItems.forEach(function(itemStr){
-      var itemQty=1;var unit='';var name=itemStr;
-      var qMatch=itemStr.match(/^(\d+(?:\.\d+)?|\ba\b|\ban\b|\bone\b|\btwo\b|\bthree\b|\bfour\b|\bfive\b|\bsix\b)\s+(?:(packs?|cans?|bottles?|bags?|boxes?|g|kg|ml|l|slices?|bunches?)\s+(?:of\s+)?)?(.+)$/i);
-      if(qMatch){
-        itemQty=parseWordNumber(qMatch[1]);
-        unit=qMatch[2]||'';
-        name=qMatch[3]||itemStr;
-      }
-      name=name.replace(/^(pack of|can of|bag of|bottle of)\s+/i,'').trim();
-      if(name){
-        var obj={name:name.charAt(0).toUpperCase()+name.slice(1),qty:itemQty,unit:unit};
-        extraItems.push(obj);
-        addedExtras.push(obj);
-      }
-    });
-    if(addedExtras.length){
-      persist('extraItems',{type:'add',items:addedExtras});
-      var itemNames=addedExtras.map(function(x){return x.name;}).join(', ');
-      recordFrequentCommand('buy '+itemNames);
-      renderShop();renderDashboard();
-      var msg='✓ Added '+addedExtras.length+' item'+(addedExtras.length===1?'':'s')+' to shopping list: '+itemNames;
-      showToast(msg,function(){
-        addedExtras.forEach(function(obj){
-          var idx=extraItems.indexOf(obj);
-          if(idx>=0)extraItems.splice(idx,1);
-        });
-        persist('extraItems',{type:'remove',items:addedExtras});
-        renderShop();
-        showToast('Undo: Shopping extras removed');
-      });
-      setNlFeedback('success',msg,function(){
-        addedExtras.forEach(function(obj){
-          var idx=extraItems.indexOf(obj);
-          if(idx>=0)extraItems.splice(idx,1);
-        });
-        persist('extraItems',{type:'remove',items:addedExtras});
-        renderShop();
-      });
-      return;
-    }
-  }
-
-  var unrecMsg='❓ Command not recognized: "'+rawText+'". Try: "used 1 chocolate", "add 1 chocolate bar to stock", or "buy milk".';
-  showToast('Command not recognized');
-  setNlFeedback('error',unrecMsg);
 }
 
 function renderDashboard(){
@@ -10261,7 +9763,7 @@ async function extractImg(){
   }catch(e){
     if(e.code==='RECITATION'){
       try{
-        gr('import-result').innerHTML='<div style="background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:12px 14px;font-size:13px;color:#5a3a10;margin-bottom:10px">Gemini stopped to avoid reproducing cookbook wording. Trying again with a shorter original adaptation...</div>';
+        gr('import-result').innerHTML='<div style="background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--warm-t);margin-bottom:10px">Gemini stopped to avoid reproducing cookbook wording. Trying again with a shorter original adaptation...</div>';
         var fallbackPrompt='The image(s) show a recipe. Create a concise, original adaptation from the visible facts. Do not quote or closely reproduce the source wording. Return ONLY valid JSON with this structure:\n'+
           '{"name":"","cuisine":"British","diets":[],"allergens":[],"time":30,"servings":4,"desc":"","source_url":"",'+
           '"ingredients":[{"name":"","qty":1,"unit":"g"}],"steps":["Concise original step"]}\n\n'+
@@ -10313,7 +9815,7 @@ async function importURL(){
     }catch(fetchError){
       if(fetchError.code!=='RECITATION')throw fetchError;
       gr('import-result').innerHTML =
-        '<div style="background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:12px 14px;font-size:13px;color:#5a3a10;margin-bottom:10px">' +
+        '<div style="background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--warm-t);margin-bottom:10px">' +
         'Gemini could read the page but could not reproduce its wording. Creating a concise adaptation instead...</div>';
       var adaptationPrompt='Create a concise, original recipe adaptation based on the publicly available factual recipe information at this URL: '+url+'\n\n'+
         'Do not quote or closely reproduce the source wording. Use your own short cooking instructions. '+
@@ -10328,7 +9830,7 @@ async function importURL(){
     // fall back to asking Gemini from its training knowledge
     if (!isUsableRecipeResponse(result)) {
       gr('import-result').innerHTML =
-        '<div style="background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:12px 14px;font-size:13px;color:#5a3a10;margin-bottom:10px">' +
+        '<div style="background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--warm-t);margin-bottom:10px">' +
         '⚠️ Couldn\'t fetch that page directly (it may block automated access). Trying from Gemini\'s knowledge instead…</div>';
       var fallbackPrompt = 'Extract the recipe from this URL using your training knowledge: '+url+'\n\n'+
         'Return ONLY a raw JSON object — no markdown, no code fences:\n'+

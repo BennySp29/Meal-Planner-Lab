@@ -1,4 +1,4 @@
-var CACHE = 'mep-v1.2.10';
+var CACHE = 'mep-v1.2.11';
 var CORE_ASSETS = ['./', './index.html', './manifest.json', './app-icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function(event) {
