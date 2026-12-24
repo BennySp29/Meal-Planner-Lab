@@ -21,3 +21,8 @@
 
 ## 4. Testing as a consumer to work out any issues
 - **Test all changes**: Any changes you make test them, make any changes needed and test again, repeat this as needed.
+
+## 5. Full Review Before Every Commit (Mandatory)
+- **Inspect Full Diff**: Always review the full `git diff` (every changed hunk, not just `--stat`) before committing to catch unintended splices, duplicate blocks, or stray edits.
+- **Verify Exact Staged Blobs**: Run syntax and integrity checks directly against the staged Git blobs (`git show :index.html`, `:sw.js`, `:version.json`) right before `git commit` — confirm 0 JS syntax errors, balanced HTML tags (`<div>`, `<button>`), balanced CSS braces, matching version numbers across all files, and intact closing `</script></body></html>` tags.
+- **Strict Null-DOM Runtime Check**: Run a strict runtime test where missing DOM IDs return `null` (not mocks) covering app startup, tab navigation, and all modified features before committing or pushing live.

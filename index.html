@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<!-- v1.2.11 -->
+<!-- v1.2.12 -->
 
 <html lang="en">
 <head>
@@ -1125,7 +1125,7 @@ body.dark{
       <div class="fg"><label class="fl">Week starts on</label><div class="cwrap" id="prof-wk"></div></div>
       <div class="fg" style="margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--paper3);display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.11</span></div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.12</span></div>
           <div style="font-size:11px;color:var(--ink3)">Tap if you don't see new updates on your iPhone</div>
         </div>
         <button class="btn btns" onclick="forceAppUpdate()" style="font-size:12px;padding:7px 12px">🔄 Force Update</button>
@@ -1275,7 +1275,7 @@ body.dark{
 </div>
 
 <script>
-var APP_VERSION = '1.2.11';
+var APP_VERSION = '1.2.12';
 // ── CACHE NUKE: clears stale SW + caches, one-time reload on version upgrade ─
 (function(){
   if(typeof window==='undefined')return;
@@ -2825,30 +2825,6 @@ function countUp(el,target,duration){
     else{el.textContent=target;el.classList.remove('counting');}
   }
   requestAnimationFrame(step);
-}
-function addSwipeDelete(host,deleteFn){
-  if(!host||!host.firstElementChild||!deleteFn)return;
-  var inner=host.firstElementChild;
-  var reveal=document.createElement('div');reveal.className='swipe-delete-reveal';
-  var lbl=document.createElement('span');lbl.textContent='Delete';reveal.appendChild(lbl);
-  host.appendChild(reveal);
-  var startX=0,startY=0,active=false,opened=false;
-  inner.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;startY=e.touches[0].clientY;active=true;inner.style.transition='none';},{passive:true});
-  inner.addEventListener('touchmove',function(e){
-    if(!active)return;
-    var dx=e.touches[0].clientX-startX,dy=Math.abs(e.touches[0].clientY-startY);
-    if(dy>Math.abs(dx)+10||dx>0){active=false;resetSw();return;}
-    inner.style.transform='translateX('+Math.max(dx,-88)+'px)';
-  },{passive:true});
-  inner.addEventListener('touchend',function(){
-    if(!active)return;active=false;
-    var cx=parseFloat((inner.style.transform||'').replace(/[^-\d.]/g,''))||0;
-    inner.style.transition='transform 0.22s cubic-bezier(0.4,0,0.2,1)';
-    if(cx<-54){inner.style.transform='translateX(-80px)';opened=true;}else resetSw();
-  });
-  reveal.addEventListener('click',deleteFn);
-  document.addEventListener('touchstart',function(e){if(opened&&!host.contains(e.target))resetSw();},{passive:true});
-  function resetSw(){opened=false;inner.style.transition='transform 0.22s cubic-bezier(0.4,0,0.2,1)';inner.style.transform='translateX(0)';}
 }
 function setupKeyboardHandling(){
   if(!window.visualViewport)return;
@@ -10319,6 +10295,20 @@ function checkAppUpdate(){
     if(reg&&typeof reg.update==='function')reg.update().catch(function(){});
   }).catch(function(){});
 }
+function checkAppVersionOnServer(){
+  fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      var curV=typeof APP_VERSION!=='undefined'?APP_VERSION:'1.2.0';
+      if(data && data.version && data.version !== curV){
+        showToast('✓ Updating to v' + data.version + '...');
+        setTimeout(function(){
+          forceAppUpdate();
+        }, 800);
+      }
+    })
+    .catch(function(){});
+}
 
 // PWA & iOS Safari lifecycle sync management
 document.addEventListener('visibilitychange',function(){
@@ -10396,8 +10386,7 @@ window.addEventListener('beforeunload',function(){
       var nw=reg.installing;if(!nw)return;
       nw.addEventListener('statechange',function(){
         if(nw.state==='installed'&&navigator.serviceWorker.controller){
-          var curV=typeof APP_VERSION!=='undefined'?APP_VERSION:'1.2.0';
-          showToast('✓ Mise en Place updated to v'+curV+' — reloading...');
+          showToast('✓ Mise en Place updated — reloading...');
           setTimeout(function(){
             if(nw)nw.postMessage({type:'SKIP_WAITING'});
             window.location.reload();
@@ -10406,21 +10395,6 @@ window.addEventListener('beforeunload',function(){
       });
     });
   }).catch(function(){});
-
-  function checkAppVersionOnServer(){
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function(res){ return res.json(); })
-      .then(function(data){
-        var curV=typeof APP_VERSION!=='undefined'?APP_VERSION:'1.2.0';
-        if(data && data.version && data.version !== curV){
-          showToast('✓ Updating to v' + data.version + '...');
-          setTimeout(function(){
-            forceAppUpdate();
-          }, 800);
-        }
-      })
-      .catch(function(){});
-  }
 
   checkAppVersionOnServer();
 
@@ -10438,13 +10412,15 @@ window.addEventListener('beforeunload',function(){
   });
   setInterval(checkAppVersionOnServer, 60000);
 
-  navigator.serviceWorker.addEventListener('message',function(e){
-    if(e.data&&e.data.type==='UPDATE_AVAILABLE'){showToast('✓ Updated to '+e.data.version);}
-    if(e.data&&e.data.type==='FORCE_RELOAD'){
-      showToast('✓ Updating app to '+e.data.version+'...');
-      setTimeout(function(){ window.location.reload(); }, 600);
-    }
-  });
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('message',function(e){
+      if(e.data&&e.data.type==='UPDATE_AVAILABLE'){showToast('✓ Updated to '+e.data.version);}
+      if(e.data&&e.data.type==='FORCE_RELOAD'){
+        showToast('✓ Updating app to '+e.data.version+'...');
+        setTimeout(function(){ window.location.reload(); }, 600);
+      }
+    });
+  }
 })();
 </script>
 </body>
