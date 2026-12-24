@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<!-- v1.2.8 -->
+<!-- v1.2.9 -->
 
 <html lang="en">
 <head>
@@ -200,6 +200,16 @@ body.keyboard-open .sheet{height:calc(var(--vv-height, 100%) - env(safe-area-ins
 /* Recipe view */
 .rv-close-bar{display:flex;align-items:center;justify-content:space-between;padding:0 20px 12px;position:sticky;top:0;background:var(--paper);z-index:2}
 .rv-close-btn{background:var(--paper2);border:none;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;font-family:var(--font-sans)}
+.rv-export-btn{background:var(--sage-p);color:var(--sage);border:1px solid var(--sage-b);border-radius:20px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font-sans);display:inline-flex;align-items:center;gap:5px;transition:transform 0.15s ease}
+.rv-export-btn:active{transform:scale(0.96)}
+.rex-controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.rex-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rex-theme-pills{display:flex;gap:6px;flex-wrap:wrap}
+.rex-preview-box{background:var(--paper2);border:1px solid var(--paper3);border-radius:var(--r);padding:12px;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;margin-bottom:10px}
+.rex-preview-img{width:100%;max-width:360px;height:auto;border-radius:12px;box-shadow:0 8px 26px rgba(15,23,42,0.18);display:block;user-select:none;-webkit-touch-callout:default}
+.rex-actions-primary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.rex-actions-secondary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rex-tip{font-size:11.5px;color:var(--ink3);text-align:center;margin-bottom:12px;line-height:1.4}
 .meal-meta{font-size:11px;color:var(--ink3);margin-top:1px}
 .rv-hero{background:var(--hero-bg);color:var(--hero-text);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:0 6px 20px rgba(15,23,42,0.16)}
 .rv-title{font-family:var(--font-display);font-size:21px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px;color:var(--hero-text)}
@@ -416,29 +426,6 @@ body.dark{
 .aversion-chip button{background:none;border:none;cursor:pointer;color:var(--warm-t);font-size:13px;padding:0 2px;font-weight:700}
 .craving-scroll{overflow-x:auto;margin:0 -16px 8px;padding:0 16px 2px;-webkit-overflow-scrolling:touch}
 
-/* Natural Language & Voice Command Hub */
-.voice-hub{background:var(--cream);border:1px solid var(--paper3);border-radius:var(--r);padding:12px 14px;margin-bottom:16px;box-shadow:var(--card-shadow);transition:border-color 0.2s}
-.voice-hub.listening{border-color:var(--red);box-shadow:0 0 0 3px var(--red-p)}
-.voice-hub-top{display:flex;align-items:center;gap:10px}
-.voice-mic-btn{width:44px;height:44px;border-radius:14px;border:none;background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;box-shadow:0 2px 8px rgba(16,185,129,0.28)}
-.voice-mic-btn:active{transform:scale(0.92)}
-.voice-mic-btn.listening{background:var(--red);color:#fff;animation:pulse 1.2s infinite;box-shadow:0 0 0 4px var(--red-p)}
-.voice-input-wrap{flex:1;display:flex;align-items:center;background:var(--paper);border:1px solid var(--paper3);border-radius:var(--rs);padding:0 10px;height:44px}
-.voice-input{flex:1;border:none;background:transparent;font-family:var(--font-sans);font-size:15px;color:var(--ink);outline:none;padding:8px 0;width:100%}
-.voice-input::placeholder{color:var(--ink3);font-size:13px}
-.voice-clear-btn{background:none;border:none;color:var(--ink3);font-size:16px;cursor:pointer;padding:4px;display:none;margin-right:2px}
-.voice-send-btn{padding:0 15px;height:44px;border-radius:var(--rs);border:none;background:#0f172a;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font-sans);flex-shrink:0;transition:opacity 0.15s}
-body.dark .voice-send-btn{background:var(--sage);color:#fff}
-.voice-send-btn:active{opacity:0.8}
-.voice-feedback{margin-top:10px;padding:9px 12px;border-radius:var(--rs);font-size:13px;line-height:1.4;display:none;align-items:center;justify-content:space-between;gap:8px}
-.voice-feedback.success{display:flex;background:var(--sage-p);border:1px solid var(--sage-l);color:var(--sage)}
-.voice-feedback.error{display:flex;background:var(--red-p);border:1px solid var(--red-b);color:var(--red)}
-.voice-feedback.listening{display:flex;background:var(--warm-p);border:1px solid var(--warm);color:var(--warm-t)}
-.voice-feedback-txt{flex:1;font-weight:500}
-.voice-suggestions{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-.voice-sug-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--ink2);background:var(--paper);border:1px solid var(--paper3);border-radius:14px;padding:6px 11px;white-space:nowrap;cursor:pointer;flex-shrink:0;font-family:var(--font-sans);transition:all 0.15s ease}
-.voice-sug-chip:active{background:var(--sage-p);color:var(--sage);border-color:var(--sage-l);transform:scale(0.97)}
-
 /* Postpartum Freezer Stash */
 .stash-card{background:var(--warm-p);border:1.5px solid var(--warm);border-radius:var(--r);padding:13px 14px;margin-bottom:14px}
 .stash-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -492,23 +479,6 @@ body.dark .voice-send-btn{background:var(--sage);color:#fff}
         <div class="sec-sub" id="dash-status-inline" style="margin-bottom:0">Quick checks for the week and cupboards.</div>
       </div>
       <div id="dash-status" style="display:none"></div>
-
-      <!-- Quick Natural Language & Voice Command Hub -->
-      <div class="voice-hub" id="voice-hub">
-        <div class="voice-hub-top">
-          <button class="voice-mic-btn" id="nl-mic-btn" onclick="toggleVoiceInput()" title="Tap to speak">🎙</button>
-          <div class="voice-input-wrap">
-            <input class="voice-input" id="nl-input" placeholder="Type or speak: 'used 1 snack', 'buy milk'…" oninput="nlInputChanged()" onkeydown="nlKD(event)"/>
-            <button class="voice-clear-btn" id="nl-clear-btn" onclick="clearNlInput()" title="Clear">✕</button>
-          </div>
-          <button class="voice-send-btn" onclick="runNaturalCommand()">Run</button>
-        </div>
-        <div class="voice-feedback" id="nl-feedback">
-          <span class="voice-feedback-txt" id="nl-feedback-txt"></span>
-          <button class="voice-feedback-btn" id="nl-feedback-btn" style="display:none"></button>
-        </div>
-        <div class="voice-suggestions" id="voice-suggestions"></div>
-      </div>
 
       <!-- 1. Spotlight: Today & Tomorrow's Meals right at the top -->
       <div class="dash-section">
@@ -1151,7 +1121,7 @@ body.dark .voice-send-btn{background:var(--sage);color:#fff}
       <div class="fg"><label class="fl">Week starts on</label><div class="cwrap" id="prof-wk"></div></div>
       <div class="fg" style="margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--paper3);display:flex;justify-content:space-between;align-items:center">
         <div>
-          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.8</span></div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink)">Mise en Place <span style="color:var(--sage);font-weight:700">v1.2.9</span></div>
           <div style="font-size:11px;color:var(--ink3)">Tap if you don't see new updates on your iPhone</div>
         </div>
         <button class="btn btns" onclick="forceAppUpdate()" style="font-size:12px;padding:7px 12px">🔄 Force Update</button>
@@ -1204,9 +1174,54 @@ body.dark .voice-send-btn{background:var(--sage);color:#fff}
     <div class="sh"></div>
     <div class="rv-close-bar">
       <span id="rv-sheet-label" style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--ink3)">Recipe</span>
-      <button id="rv-close-btn" class="rv-close-btn">&larr; Back</button>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button id="rv-export-btn" class="rv-export-btn" style="display:none" type="button">📤 Export Card</button>
+        <button id="rv-close-btn" class="rv-close-btn">&larr; Back</button>
+      </div>
     </div>
     <div id="rv-content" class="s-body"></div>
+  </div>
+</div>
+
+<!-- RECIPE EXPORT CARD -->
+<div class="overlay" id="modal-recipe-export">
+  <div class="sheet">
+    <div class="sh"></div>
+    <div class="s-title">📤 Export Recipe Card</div>
+    <div class="s-body">
+      <div class="rex-controls">
+        <div class="rex-theme-pills" id="rex-themes">
+          <button type="button" class="tchip on" data-theme="midnight" onclick="setRexTheme('midnight')">🌙 Midnight</button>
+          <button type="button" class="tchip" data-theme="classic" onclick="setRexTheme('classic')">📜 Warm Kitchen</button>
+          <button type="button" class="tchip" data-theme="minimal" onclick="setRexTheme('minimal')">✨ Clean Print</button>
+        </div>
+        <div class="rex-row" id="rex-options">
+          <div style="display:flex;align-items:center;gap:8px;background:var(--paper2);border-radius:20px;padding:4px 8px">
+            <button type="button" class="srv-btn" onclick="stepRexServings(-1)" aria-label="Decrease servings">-</button>
+            <span id="rex-servings-lbl" style="font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap">Serves 4</span>
+            <button type="button" class="srv-btn" onclick="stepRexServings(1)" aria-label="Increase servings">+</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="tchip on" id="rex-opt-photo" onclick="toggleRexOpt('photo')" style="display:none">📷 Photo</button>
+            <button type="button" class="tchip on" id="rex-opt-notes" onclick="toggleRexOpt('notes')" style="display:none">📝 Notes</button>
+          </div>
+        </div>
+      </div>
+      <div class="rex-preview-box">
+        <div id="rex-loading" style="font-size:13px;color:var(--ink3);padding:32px 0">Rendering card…</div>
+        <img id="rex-preview-img" class="rex-preview-img" alt="Recipe card preview" style="display:none"/>
+      </div>
+      <div class="rex-tip" id="rex-tip">Share directly to WhatsApp, Messages or Photos — or press &amp; hold the card on iPhone to save.</div>
+      <div class="rex-actions-primary">
+        <button type="button" class="btn btnp" id="rex-share-img-btn" onclick="exportRecipeImage('share')">🖼️ Share / Save Image</button>
+        <button type="button" class="btn btnp" id="rex-share-pdf-btn" onclick="exportRecipePdf('share')" style="background:linear-gradient(135deg,#0f172a 0%,#334155 100%);border-color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,0.22)">📄 Share / Save PDF</button>
+      </div>
+      <div class="rex-actions-secondary">
+        <button type="button" class="btn btns" onclick="exportRecipeImage('download')">⬇️ Download PNG</button>
+        <button type="button" class="btn btns" onclick="exportRecipePdf('download')">⬇️ Download PDF</button>
+      </div>
+    </div>
+    <div class="s-foot"><button class="btn" onclick="closeM('modal-recipe-export')">Close</button></div>
   </div>
 </div>
 
@@ -1256,7 +1271,7 @@ body.dark .voice-send-btn{background:var(--sage);color:#fff}
 </div>
 
 <script>
-var APP_VERSION = '1.2.8';
+var APP_VERSION = '1.2.9';
 // ── CACHE NUKE: clears stale SW + caches, one-time reload on version upgrade ─
 (function(){
   if(typeof window==='undefined')return;
@@ -4645,6 +4660,7 @@ function mtKDInline(e){if(e.key==='Enter'){e.preventDefault();addMTInline();}}
 function openRV(id, customServings){
   var r=rec(id);if(!r)return;
   var sheetLbl=gr('rv-sheet-label');if(sheetLbl)sheetLbl.textContent='Recipe';
+  var expBtn=gr('rv-export-btn');
   var ha=rha(r);var hits=r.allergens.filter(function(a){return userAllergens.indexOf(a)>=0;});
   var rAversions=checkRecipeAversions(r, userAversions);
   var cont=gr('rv-content');cont.innerHTML='';
@@ -4653,6 +4669,10 @@ function openRV(id, customServings){
   hero.appendChild(mkEl('div','rv-title',r.name));
   var baseServings=r.servings||4;
   var rvServings=(typeof customServings==='number'&&customServings>0)?customServings:baseServings;
+  if(expBtn){
+    expBtn.style.display='inline-flex';
+    expBtn.onclick=function(){openRecipeExport(r.id, rvServings);};
+  }
   var servesTxt='serves '+rvServings+(rvServings!==baseServings?' (scaled from '+baseServings+')':'');
   var meta=[r.cuisine,formatCookTime(r.time),servesTxt];
   if(r.ingredients.length)meta.push(r.ingredients.length+' ingredients');
@@ -4711,9 +4731,11 @@ function openRV(id, customServings){
   (function(rid){stockBtn.addEventListener('click',function(){openRecipeStockModal(rid);closeM('modal-rv');});})(r.id);
   var cookBtn=mkEl('button','btn btnw','🍳 Quick cook tick');
   (function(rid){cookBtn.addEventListener('click',function(){markCooked(rid,cookBtn,rstar);});})(r.id);
+  var exportActBtn=mkEl('button','btn','📤 Export Card');
+  (function(rid){exportActBtn.addEventListener('click',function(){openRecipeExport(rid, rvServings);});})(r.id);
   var editBtn=mkEl('button','btn','Edit');
   (function(rid){editBtn.addEventListener('click',function(){openEditR(rid);closeM('modal-rv');});})(r.id);
-  act.appendChild(planBtn);act.appendChild(stockBtn);act.appendChild(cookBtn);act.appendChild(editBtn);cont.appendChild(act);
+  act.appendChild(planBtn);act.appendChild(stockBtn);act.appendChild(cookBtn);act.appendChild(exportActBtn);act.appendChild(editBtn);cont.appendChild(act);
   openM('modal-rv');
 }
 
@@ -4725,6 +4747,8 @@ function openManualMealView(day, idx, dateKeyOverride){
   if(!cont) return;
   var sheetLbl = gr('rv-sheet-label');
   if(sheetLbl) sheetLbl.textContent = 'Planned Meal';
+  var expBtn = gr('rv-export-btn');
+  if(expBtn) expBtn.style.display = 'none';
 
   function renderViewMode(){
     cont.innerHTML = '';
@@ -4913,6 +4937,1318 @@ function openManualMealView(day, idx, dateKeyOverride){
 
   renderViewMode();
   openM('modal-rv');
+}
+
+// ─── RECIPE CARD EXPORT (PNG + A4 PDF) ────────────────────────────────────────
+var RECIPE_CARD_THEMES = {
+  midnight: {
+    cardBg: '#ffffff',
+    heroBg1: '#0f172a', heroBg2: '#1e293b',
+    heroText: '#f8fafc', heroSub: '#cbd5e1',
+    heroPillBg: 'rgba(255,255,255,0.12)', heroPillText: '#f8fafc', heroPillBorder: null,
+    accent: '#059669', accentLight: '#10b981', accentSoft: '#d1fae5', accentText: '#065f46',
+    ink: '#0f172a', ink2: '#334155', ink3: '#64748b',
+    panelBg: '#f8fafc', panelBorder: '#e2e8f0', divider: '#e2e8f0',
+    noteBg: '#fef3c7', noteBorder: '#f59e0b', noteText: '#92400e',
+    frameBorder: null, lightHero: false
+  },
+  classic: {
+    cardBg: '#faf7f0',
+    heroBg1: '#1c1917', heroBg2: '#292524',
+    heroText: '#faf7f0', heroSub: '#d6d3d1',
+    heroPillBg: 'rgba(255,255,255,0.13)', heroPillText: '#faf7f0', heroPillBorder: null,
+    accent: '#b45309', accentLight: '#d97706', accentSoft: '#fef3c7', accentText: '#78350f',
+    ink: '#1c1917', ink2: '#44403c', ink3: '#78716c',
+    panelBg: '#f3ede0', panelBorder: '#e2d7c3', divider: '#e5dccb',
+    noteBg: '#fef3c7', noteBorder: '#d97706', noteText: '#78350f',
+    frameBorder: '#e2d7c3', lightHero: false
+  },
+  minimal: {
+    cardBg: '#ffffff',
+    heroBg1: '#f8fafc', heroBg2: '#f1f5f9',
+    heroText: '#0f172a', heroSub: '#475569',
+    heroPillBg: '#ffffff', heroPillText: '#334155', heroPillBorder: '#cbd5e1',
+    accent: '#059669', accentLight: '#10b981', accentSoft: '#d1fae5', accentText: '#065f46',
+    ink: '#0f172a', ink2: '#334155', ink3: '#64748b',
+    panelBg: '#f8fafc', panelBorder: '#cbd5e1', divider: '#e2e8f0',
+    noteBg: '#f1f5f9', noteBorder: '#059669', noteText: '#334155',
+    frameBorder: '#e2e8f0', lightHero: true
+  }
+};
+
+var rexState = {
+  recipeId: null,
+  servings: 4,
+  theme: 'midnight',
+  includePhoto: true,
+  includeNotes: true,
+  loadedImg: null,
+  pngBlob: null,
+  pngUrl: null,
+  pdfBlob: null,
+  renderSeq: 0
+};
+
+function rcRoundRectPath(ctx, x, y, w, h, r) {
+  var rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function rcWrapText(ctx, text, maxWidth) {
+  var out = [];
+  var paragraphs = String(text || '').replace(/\r\n/g, '\n').split('\n');
+  for (var p = 0; p < paragraphs.length; p++) {
+    var para = paragraphs[p].trim();
+    if (!para) {
+      if (out.length && out[out.length - 1] !== '') out.push('');
+      continue;
+    }
+    var words = para.split(/\s+/);
+    var line = '';
+    for (var w = 0; w < words.length; w++) {
+      var word = words[w];
+      var test = line ? (line + ' ' + word) : word;
+      if (ctx.measureText(test).width <= maxWidth) {
+        line = test;
+      } else {
+        if (line) out.push(line);
+        if (ctx.measureText(word).width <= maxWidth) {
+          line = word;
+        } else {
+          var chunk = '';
+          for (var c = 0; c < word.length; c++) {
+            var nextChunk = chunk + word[c];
+            if (chunk && ctx.measureText(nextChunk).width > maxWidth) {
+              out.push(chunk);
+              chunk = word[c];
+            } else {
+              chunk = nextChunk;
+            }
+          }
+          line = chunk;
+        }
+      }
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+function rcDrawCoverImage(ctx, img, x, y, w, h, r) {
+  ctx.save();
+  rcRoundRectPath(ctx, x, y, w, h, r);
+  ctx.clip();
+  var iw = img.naturalWidth || img.width || 1;
+  var ih = img.naturalHeight || img.height || 1;
+  var scale = Math.max(w / iw, h / ih);
+  var sw = w / scale;
+  var sh = h / scale;
+  var sx = (iw - sw) / 2;
+  var sy = (ih - sh) / 2;
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+
+function rcLoadImage(rawB64) {
+  return new Promise(function(resolve) {
+    if (!rawB64) { resolve(null); return; }
+    var img = new Image();
+    img.onload = function() { resolve(img); };
+    img.onerror = function() { resolve(null); };
+    var str = String(rawB64).trim();
+    img.src = str.indexOf('data:') === 0 ? str : ('data:image/jpeg;base64,' + str);
+  });
+}
+
+function rcSlug(name) {
+  var s = String(name || 'recipe').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  return s.slice(0, 60) || 'recipe';
+}
+
+function rcGetMetaPills(recipe, servings) {
+  var pills = [];
+  if (recipe.cuisine) pills.push(recipe.cuisine);
+  if (recipe.time) pills.push(formatCookTime(recipe.time));
+  pills.push('Serves ' + servings);
+  if (recipe.rating) pills.push('★ ' + recipe.rating + '/5');
+  return pills;
+}
+
+function rcGetTagChips(recipe) {
+  var chips = [];
+  var diets = Array.isArray(recipe.diets) ? recipe.diets : [];
+  var allergens = Array.isArray(recipe.allergens) ? recipe.allergens : [];
+  diets.forEach(function(d) { chips.push({ text: d, kind: 'diet' }); });
+  allergens.forEach(function(a) { chips.push({ text: a, kind: 'allergen' }); });
+  return chips;
+}
+
+function rcGetSourceText(recipe) {
+  if (recipe.source_book || recipe.source_page) {
+    return (recipe.source_book || '') + (recipe.source_page ? (' p.' + recipe.source_page) : '');
+  }
+  if (recipe.source_url) {
+    var clean = String(recipe.source_url).replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    return clean.length > 42 ? clean.slice(0, 41) + '…' : clean;
+  }
+  return '';
+}
+
+function rcMeasurePillRows(ctx, pills, maxW, padX, pillH, gapX, gapY) {
+  var rows = [];
+  var curRow = [];
+  var curX = 0;
+  for (var i = 0; i < pills.length; i++) {
+    var label = typeof pills[i] === 'string' ? pills[i] : pills[i].text;
+    var w = Math.min(maxW, Math.ceil(ctx.measureText(label).width) + padX * 2);
+    if (curRow.length && curX + w > maxW) {
+      rows.push(curRow);
+      curRow = [];
+      curX = 0;
+    }
+    curRow.push({ item: pills[i], label: label, w: w });
+    curX += w + gapX;
+  }
+  if (curRow.length) rows.push(curRow);
+  var totalH = rows.length ? (rows.length * pillH + (rows.length - 1) * gapY) : 0;
+  return { rows: rows, height: totalH };
+}
+
+function rcDrawHero(ctx, recipe, t, loadedImg, opts, cfg) {
+  var x = cfg.x, y = cfg.y, w = cfg.w;
+  var hasPhoto = !!(opts.includePhoto && loadedImg);
+  var FONT_DISP = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  var FONT_BODY = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  var innerPad = cfg.innerPad;
+  var innerW = w - innerPad * 2;
+  var pills = rcGetMetaPills(recipe, opts.servings);
+
+  ctx.font = '800 ' + cfg.titleSize + 'px ' + FONT_DISP;
+  var titleLines = rcWrapText(ctx, recipe.name || 'Untitled Recipe', innerW);
+  if (hasPhoto && titleLines.length > 3) {
+    titleLines = titleLines.slice(0, 3);
+    titleLines[2] = titleLines[2].slice(0, Math.max(0, titleLines[2].length - 1)) + '…';
+  }
+
+  var descLines = [];
+  if (recipe.desc) {
+    ctx.font = '400 ' + cfg.descSize + 'px ' + FONT_BODY;
+    descLines = rcWrapText(ctx, recipe.desc, innerW);
+    if (hasPhoto && descLines.length > 2) {
+      descLines = descLines.slice(0, 2);
+      descLines[1] = descLines[1].slice(0, Math.max(0, descLines[1].length - 1)) + '…';
+    }
+  }
+
+  ctx.font = '600 ' + cfg.pillFont + 'px ' + FONT_BODY;
+  var pillLayout = rcMeasurePillRows(ctx, pills, innerW, cfg.pillPadX, cfg.pillH, cfg.pillGap, cfg.pillGap);
+
+  var heroH;
+  if (hasPhoto) {
+    var contentH = titleLines.length * cfg.titleLH
+      + (descLines.length ? (10 + descLines.length * cfg.descLH) : 0)
+      + (pillLayout.height ? (18 + pillLayout.height) : 0);
+    heroH = Math.max(cfg.photoH, contentH + innerPad * 2 + 76);
+  } else {
+    heroH = innerPad * 2
+      + (t.lightHero ? 6 : 0)
+      + cfg.kickerLH + 14
+      + titleLines.length * cfg.titleLH
+      + (descLines.length ? (12 + descLines.length * cfg.descLH) : 0)
+      + (pillLayout.height ? (22 + pillLayout.height) : 0);
+  }
+
+  if (!ctx.drawMode) return heroH;
+
+  if (hasPhoto) {
+    rcDrawCoverImage(ctx, loadedImg, x, y, w, heroH, cfg.radius);
+    ctx.save();
+    rcRoundRectPath(ctx, x, y, w, heroH, cfg.radius);
+    ctx.clip();
+    var scrimTop = ctx.createLinearGradient(0, y, 0, y + 110);
+    scrimTop.addColorStop(0, 'rgba(15,23,42,0.52)');
+    scrimTop.addColorStop(1, 'rgba(15,23,42,0)');
+    ctx.fillStyle = scrimTop;
+    ctx.fillRect(x, y, w, 110);
+
+    var scrimBot = ctx.createLinearGradient(0, y + heroH * 0.25, 0, y + heroH);
+    scrimBot.addColorStop(0, 'rgba(15,23,42,0.06)');
+    scrimBot.addColorStop(0.55, 'rgba(15,23,42,0.62)');
+    scrimBot.addColorStop(1, 'rgba(15,23,42,0.92)');
+    ctx.fillStyle = scrimBot;
+    ctx.fillRect(x, y + heroH * 0.25, w, heroH * 0.75);
+    ctx.restore();
+
+    // Kicker badge top-left
+    var kText = 'MISE EN PLACE';
+    ctx.font = '800 ' + cfg.kickerSize + 'px ' + FONT_DISP;
+    var kW = Math.ceil(ctx.measureText(kText).width) + 46;
+    var kH = cfg.kickerLH + 14;
+    rcRoundRectPath(ctx, x + innerPad, y + innerPad * 0.75, kW, kH, kH / 2);
+    ctx.fillStyle = 'rgba(15,23,42,0.62)';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x + innerPad + 20, y + innerPad * 0.75 + kH / 2, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = t.accentLight;
+    ctx.fill();
+    ctx.fillStyle = '#f8fafc';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText(kText, x + innerPad + 34, y + innerPad * 0.75 + kH / 2 + 1);
+
+    // Bottom content block
+    var blockH = titleLines.length * cfg.titleLH
+      + (descLines.length ? (10 + descLines.length * cfg.descLH) : 0)
+      + (pillLayout.height ? (18 + pillLayout.height) : 0);
+    var cy = y + heroH - innerPad - blockH;
+
+    ctx.font = '800 ' + cfg.titleSize + 'px ' + FONT_DISP;
+    ctx.fillStyle = '#ffffff';
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    for (var ti = 0; ti < titleLines.length; ti++) {
+      ctx.fillText(titleLines[ti], x + innerPad, cy);
+      cy += cfg.titleLH;
+    }
+
+    if (descLines.length) {
+      cy += 10;
+      ctx.font = '400 ' + cfg.descSize + 'px ' + FONT_BODY;
+      ctx.fillStyle = '#e2e8f0';
+      for (var di = 0; di < descLines.length; di++) {
+        ctx.fillText(descLines[di], x + innerPad, cy);
+        cy += cfg.descLH;
+      }
+    }
+
+    if (pillLayout.rows.length) {
+      cy += 18;
+      ctx.font = '600 ' + cfg.pillFont + 'px ' + FONT_BODY;
+      ctx.textBaseline = 'middle';
+      for (var pr = 0; pr < pillLayout.rows.length; pr++) {
+        var px = x + innerPad;
+        for (var pc = 0; pc < pillLayout.rows[pr].length; pc++) {
+          var pObj = pillLayout.rows[pr][pc];
+          rcRoundRectPath(ctx, px, cy, pObj.w, cfg.pillH, cfg.pillH / 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.18)';
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(pObj.label, px + cfg.pillPadX, cy + cfg.pillH / 2 + 1);
+          px += pObj.w + cfg.pillGap;
+        }
+        cy += cfg.pillH + cfg.pillGap;
+      }
+    }
+  } else {
+    ctx.save();
+    rcRoundRectPath(ctx, x, y, w, heroH, cfg.radius);
+    var grad = ctx.createLinearGradient(x, y, x + w, y + heroH);
+    grad.addColorStop(0, t.heroBg1);
+    grad.addColorStop(1, t.heroBg2);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    if (t.lightHero) {
+      ctx.strokeStyle = t.panelBorder;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.clip();
+      ctx.fillStyle = t.accent;
+      ctx.fillRect(x, y, w, 10);
+    }
+    ctx.restore();
+
+    var cy2 = y + innerPad + (t.lightHero ? 6 : 0);
+    ctx.beginPath();
+    ctx.arc(x + innerPad + 6, cy2 + cfg.kickerLH / 2, 6, 0, Math.PI * 2);
+    ctx.fillStyle = t.accentLight;
+    ctx.fill();
+    ctx.font = '800 ' + cfg.kickerSize + 'px ' + FONT_DISP;
+    ctx.fillStyle = t.lightHero ? t.accent : t.accentLight;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillText('MISE EN PLACE  ·  RECIPE CARD', x + innerPad + 22, cy2 + cfg.kickerLH / 2 + 1);
+    cy2 += cfg.kickerLH + 14;
+
+    ctx.font = '800 ' + cfg.titleSize + 'px ' + FONT_DISP;
+    ctx.fillStyle = t.heroText;
+    ctx.textBaseline = 'top';
+    for (var ti2 = 0; ti2 < titleLines.length; ti2++) {
+      ctx.fillText(titleLines[ti2], x + innerPad, cy2);
+      cy2 += cfg.titleLH;
+    }
+
+    if (descLines.length) {
+      cy2 += 12;
+      ctx.font = '400 ' + cfg.descSize + 'px ' + FONT_BODY;
+      ctx.fillStyle = t.heroSub;
+      for (var di2 = 0; di2 < descLines.length; di2++) {
+        ctx.fillText(descLines[di2], x + innerPad, cy2);
+        cy2 += cfg.descLH;
+      }
+    }
+
+    if (pillLayout.rows.length) {
+      cy2 += 22;
+      ctx.font = '600 ' + cfg.pillFont + 'px ' + FONT_BODY;
+      ctx.textBaseline = 'middle';
+      for (var pr2 = 0; pr2 < pillLayout.rows.length; pr2++) {
+        var px2 = x + innerPad;
+        for (var pc2 = 0; pc2 < pillLayout.rows[pr2].length; pc2++) {
+          var pObj2 = pillLayout.rows[pr2][pc2];
+          rcRoundRectPath(ctx, px2, cy2, pObj2.w, cfg.pillH, cfg.pillH / 2);
+          ctx.fillStyle = t.heroPillBg;
+          ctx.fill();
+          if (t.heroPillBorder) {
+            ctx.strokeStyle = t.heroPillBorder;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+          ctx.fillStyle = t.heroPillText;
+          ctx.fillText(pObj2.label, px2 + cfg.pillPadX, cy2 + cfg.pillH / 2 + 1);
+          px2 += pObj2.w + cfg.pillGap;
+        }
+        cy2 += cfg.pillH + cfg.pillGap;
+      }
+    }
+  }
+
+  return heroH;
+}
+
+function renderRecipeCardCanvas(recipe, opts, loadedImg) {
+  var t = RECIPE_CARD_THEMES[opts.theme] || RECIPE_CARD_THEMES.midnight;
+  var W = 1080;
+  var PAD = 48;
+  var CW = W - PAD * 2;
+  var FONT_DISP = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  var FONT_BODY = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  var baseServings = recipe.servings || 4;
+  var servings = opts.servings || baseServings;
+  var scale = servings / baseServings;
+  var ings = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+  var steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+  var tags = rcGetTagChips(recipe);
+  var showNotes = !!(opts.includeNotes && recipe.notes && String(recipe.notes).trim());
+
+  var heroCfg = {
+    x: PAD, y: PAD, w: CW, innerPad: 40, radius: 28, photoH: 500,
+    kickerSize: 20, kickerLH: 24,
+    titleSize: 52, titleLH: 62,
+    descSize: 26, descLH: 38,
+    pillFont: 23, pillH: 40, pillPadX: 18, pillGap: 10
+  };
+
+  var measureCanvas = document.createElement('canvas');
+  var mctx = measureCanvas.getContext('2d');
+  mctx.drawMode = false;
+
+  // 1. Measure Hero
+  var heroH = rcDrawHero(mctx, recipe, t, loadedImg, { includePhoto: opts.includePhoto, servings: servings }, heroCfg);
+
+  // 2. Measure Tags
+  mctx.font = '600 22px ' + FONT_BODY;
+  var tagLayout = tags.length ? rcMeasurePillRows(mctx, tags, CW, 16, 38, 10, 10) : { rows: [], height: 0 };
+
+  // 3. Measure Ingredients Panel
+  var ingPad = 32;
+  var ingInnerW = CW - ingPad * 2;
+  var ingNameMaxW = Math.floor(ingInnerW * 0.66) - 24;
+  var ingRows = ings.map(function(ing) {
+    mctx.font = '500 30px ' + FONT_BODY;
+    var nLines = rcWrapText(mctx, ing.name || '', ingNameMaxW);
+    var qtyTxt = fmt((ing.qty || 0) * scale, ing.unit || '');
+    var rowH = Math.max(46, nLines.length * 40) + 22;
+    return { lines: nLines, qty: qtyTxt, height: rowH };
+  });
+  var ingListH = ingRows.length ? ingRows.reduce(function(s, r) { return s + r.height; }, 0) : 56;
+  var ingBoxH = ingPad + 48 + 16 + ingListH + ingPad - 8;
+
+  // 4. Measure Method
+  var stepBadgeD = 46;
+  var stepTextW = CW - stepBadgeD - 22;
+  var stepItems = steps.map(function(st) {
+    mctx.font = '400 30px ' + FONT_BODY;
+    var sLines = rcWrapText(mctx, st || '', stepTextW);
+    var sh = Math.max(stepBadgeD, sLines.length * 44);
+    return { lines: sLines, height: sh };
+  });
+  var methodH = 48 + 20 + (stepItems.length ? stepItems.reduce(function(s, it, idx) {
+    return s + it.height + (idx < stepItems.length - 1 ? 24 : 0);
+  }, 0) : 56);
+
+  // 5. Measure Notes
+  var noteLines = [];
+  var noteH = 0;
+  if (showNotes) {
+    mctx.font = '400 26px ' + FONT_BODY;
+    noteLines = rcWrapText(mctx, recipe.notes, CW - 56);
+    noteH = 26 + 30 + 10 + noteLines.length * 39 + 26;
+  }
+
+  // 6. Total height
+  var totalH = PAD + heroH;
+  if (tagLayout.height) totalH += 22 + tagLayout.height;
+  totalH += 30 + ingBoxH;
+  totalH += 36 + methodH;
+  if (showNotes) totalH += 32 + noteH;
+  var footerH = 74;
+  totalH += 36 + footerH + PAD * 0.5;
+
+  var canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = Math.ceil(totalH);
+  var ctx = canvas.getContext('2d');
+  ctx.drawMode = true;
+
+  // Background
+  ctx.fillStyle = t.cardBg;
+  ctx.fillRect(0, 0, W, canvas.height);
+  if (t.frameBorder) {
+    ctx.strokeStyle = t.frameBorder;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, W - 4, canvas.height - 4);
+  }
+
+  // Draw Hero
+  rcDrawHero(ctx, recipe, t, loadedImg, { includePhoto: opts.includePhoto, servings: servings }, heroCfg);
+  var y = PAD + heroH;
+
+  // Draw Tags
+  if (tagLayout.rows.length) {
+    y += 22;
+    ctx.font = '600 22px ' + FONT_BODY;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    for (var tr = 0; tr < tagLayout.rows.length; tr++) {
+      var tx = PAD;
+      for (var tc = 0; tc < tagLayout.rows[tr].length; tc++) {
+        var chip = tagLayout.rows[tr][tc];
+        var isDiet = chip.item.kind === 'diet';
+        rcRoundRectPath(ctx, tx, y, chip.w, 38, 19);
+        ctx.fillStyle = isDiet ? t.accentSoft : t.panelBg;
+        ctx.fill();
+        if (!isDiet) {
+          ctx.strokeStyle = t.panelBorder;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.fillStyle = isDiet ? t.accentText : t.ink2;
+        ctx.fillText(chip.label, tx + 16, y + 20);
+        tx += chip.w + 10;
+      }
+      y += 48;
+    }
+    y -= 10;
+  }
+
+  // Draw Ingredients Card
+  y += 30;
+  rcRoundRectPath(ctx, PAD, y, CW, ingBoxH, 24);
+  ctx.fillStyle = t.panelBg;
+  ctx.fill();
+  ctx.strokeStyle = t.panelBorder;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  var iy = y + ingPad;
+  ctx.font = '800 24px ' + FONT_DISP;
+  ctx.fillStyle = t.ink;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText('INGREDIENTS', PAD + ingPad, iy);
+
+  ctx.font = '600 22px ' + FONT_BODY;
+  ctx.fillStyle = t.ink3;
+  ctx.textAlign = 'right';
+  ctx.fillText(ings.length + (ings.length === 1 ? ' item' : ' items'), PAD + CW - ingPad, iy + 2);
+  ctx.textAlign = 'left';
+
+  iy += 36;
+  rcRoundRectPath(ctx, PAD + ingPad, iy, 64, 4, 2);
+  ctx.fillStyle = t.accent;
+  ctx.fill();
+  iy += 24;
+
+  if (!ingRows.length) {
+    ctx.font = '400 26px ' + FONT_BODY;
+    ctx.fillStyle = t.ink3;
+    ctx.fillText('No ingredients listed.', PAD + ingPad, iy + 8);
+  } else {
+    for (var ir = 0; ir < ingRows.length; ir++) {
+      var row = ingRows[ir];
+      var textTop = iy + 11;
+
+      ctx.beginPath();
+      ctx.arc(PAD + ingPad + 6, textTop + 18, 5, 0, Math.PI * 2);
+      ctx.fillStyle = t.accent;
+      ctx.fill();
+
+      ctx.font = '500 30px ' + FONT_BODY;
+      ctx.fillStyle = t.ink;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      for (var nl = 0; nl < row.lines.length; nl++) {
+        ctx.fillText(row.lines[nl], PAD + ingPad + 24, textTop + nl * 40);
+      }
+
+      if (row.qty) {
+        ctx.font = '700 28px ' + FONT_DISP;
+        ctx.fillStyle = t.accentText;
+        ctx.textAlign = 'right';
+        ctx.fillText(row.qty, PAD + CW - ingPad, textTop + 1);
+        ctx.textAlign = 'left';
+      }
+
+      iy += row.height;
+      if (ir < ingRows.length - 1) {
+        ctx.strokeStyle = t.divider;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(PAD + ingPad, iy);
+        ctx.lineTo(PAD + CW - ingPad, iy);
+        ctx.stroke();
+      }
+    }
+  }
+  y += ingBoxH;
+
+  // Draw Method
+  y += 36;
+  ctx.font = '800 24px ' + FONT_DISP;
+  ctx.fillStyle = t.ink;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText('METHOD', PAD, y);
+  y += 36;
+  rcRoundRectPath(ctx, PAD, y, 64, 4, 2);
+  ctx.fillStyle = t.accent;
+  ctx.fill();
+  y += 28;
+
+  if (!stepItems.length) {
+    ctx.font = '400 26px ' + FONT_BODY;
+    ctx.fillStyle = t.ink3;
+    ctx.fillText('No method steps added yet.', PAD, y + 6);
+    y += 56;
+  } else {
+    for (var si = 0; si < stepItems.length; si++) {
+      var stObj = stepItems[si];
+      var badgeCX = PAD + stepBadgeD / 2;
+      var badgeCY = y + stepBadgeD / 2;
+      ctx.beginPath();
+      ctx.arc(badgeCX, badgeCY, stepBadgeD / 2, 0, Math.PI * 2);
+      ctx.fillStyle = t.accent;
+      ctx.fill();
+
+      ctx.font = '700 25px ' + FONT_DISP;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(si + 1), badgeCX, badgeCY + 1);
+
+      ctx.font = '400 30px ' + FONT_BODY;
+      ctx.fillStyle = t.ink2;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      for (var sl = 0; sl < stObj.lines.length; sl++) {
+        ctx.fillText(stObj.lines[sl], PAD + stepBadgeD + 22, y + 3 + sl * 44);
+      }
+
+      y += stObj.height + (si < stepItems.length - 1 ? 24 : 0);
+    }
+  }
+
+  // Draw Notes
+  if (showNotes) {
+    y += 32;
+    rcRoundRectPath(ctx, PAD, y, CW, noteH, 18);
+    ctx.fillStyle = t.noteBg;
+    ctx.fill();
+    ctx.save();
+    rcRoundRectPath(ctx, PAD, y, CW, noteH, 18);
+    ctx.clip();
+    ctx.fillStyle = t.noteBorder;
+    ctx.fillRect(PAD, y, 8, noteH);
+    ctx.restore();
+
+    ctx.font = '800 20px ' + FONT_DISP;
+    ctx.fillStyle = t.noteText;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText("CHEF'S NOTES", PAD + 28, y + 24);
+
+    ctx.font = '400 26px ' + FONT_BODY;
+    var ny = y + 60;
+    for (var nli = 0; nli < noteLines.length; nli++) {
+      ctx.fillText(noteLines[nli], PAD + 28, ny);
+      ny += 39;
+    }
+    y += noteH;
+  }
+
+  // Footer
+  y += 36;
+  ctx.strokeStyle = t.divider;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(PAD, y);
+  ctx.lineTo(PAD + CW, y);
+  ctx.stroke();
+
+  var fy = y + 32;
+  ctx.beginPath();
+  ctx.arc(PAD + 7, fy, 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = t.accentLight;
+  ctx.fill();
+  ctx.font = '600 22px ' + FONT_BODY;
+  ctx.fillStyle = t.ink3;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText('Made with Mise en Place', PAD + 24, fy + 1);
+
+  var srcTxt = rcGetSourceText(recipe);
+  if (srcTxt) {
+    ctx.textAlign = 'right';
+    ctx.fillText(srcTxt, PAD + CW, fy + 1);
+    ctx.textAlign = 'left';
+  }
+
+  return canvas;
+}
+
+function renderRecipePdfCanvases(recipe, opts, loadedImg) {
+  var t = RECIPE_CARD_THEMES[opts.theme] || RECIPE_CARD_THEMES.midnight;
+  var W = 1240;
+  var H = 1754;
+  var PAD = 72;
+  var CW = W - PAD * 2;
+  var FOOTER_Y = H - 56;
+  var MAX_Y = H - 110;
+  var FONT_DISP = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  var FONT_BODY = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  var baseServings = recipe.servings || 4;
+  var servings = opts.servings || baseServings;
+  var scale = servings / baseServings;
+  var ings = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+  var steps = Array.isArray(recipe.steps) ? recipe.steps : [];
+  var tags = rcGetTagChips(recipe);
+  var showNotes = !!(opts.includeNotes && recipe.notes && String(recipe.notes).trim());
+
+  var pages = [];
+  var ctx = null;
+  var y = PAD;
+
+  function newPage(isContinuation) {
+    var c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    var pctx = c.getContext('2d');
+    pctx.drawMode = true;
+    pctx.fillStyle = t.cardBg;
+    pctx.fillRect(0, 0, W, H);
+    if (t.frameBorder) {
+      pctx.strokeStyle = t.frameBorder;
+      pctx.lineWidth = 3;
+      pctx.strokeRect(2, 2, W - 4, H - 4);
+    }
+    pages.push(c);
+    ctx = pctx;
+    y = PAD;
+    if (isContinuation) {
+      ctx.font = '700 22px ' + FONT_DISP;
+      ctx.fillStyle = t.ink3;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      var rTitle = String(recipe.name || 'Recipe');
+      if (rTitle.length > 52) rTitle = rTitle.slice(0, 51) + '…';
+      ctx.fillText(rTitle + '  ·  continued', PAD, y);
+      y += 38;
+      ctx.strokeStyle = t.divider;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PAD, y);
+      ctx.lineTo(PAD + CW, y);
+      ctx.stroke();
+      y += 32;
+    }
+  }
+
+  newPage(false);
+
+  // Hero on page 1
+  var heroCfg = {
+    x: PAD, y: y, w: CW, innerPad: 44, radius: 26, photoH: 480,
+    kickerSize: 20, kickerLH: 24,
+    titleSize: 54, titleLH: 64,
+    descSize: 27, descLH: 38,
+    pillFont: 23, pillH: 42, pillPadX: 18, pillGap: 10
+  };
+  var heroH = rcDrawHero(ctx, recipe, t, loadedImg, { includePhoto: opts.includePhoto, servings: servings }, heroCfg);
+  y += heroH;
+
+  // Tags
+  if (tags.length) {
+    ctx.font = '600 22px ' + FONT_BODY;
+    var tagLayout = rcMeasurePillRows(ctx, tags, CW, 16, 38, 10, 10);
+    if (y + 24 + tagLayout.height > MAX_Y) newPage(true);
+    y += 24;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    for (var tr = 0; tr < tagLayout.rows.length; tr++) {
+      var tx = PAD;
+      for (var tc = 0; tc < tagLayout.rows[tr].length; tc++) {
+        var chip = tagLayout.rows[tr][tc];
+        var isDiet = chip.item.kind === 'diet';
+        rcRoundRectPath(ctx, tx, y, chip.w, 38, 19);
+        ctx.fillStyle = isDiet ? t.accentSoft : t.panelBg;
+        ctx.fill();
+        if (!isDiet) {
+          ctx.strokeStyle = t.panelBorder;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.fillStyle = isDiet ? t.accentText : t.ink2;
+        ctx.fillText(chip.label, tx + 16, y + 20);
+        tx += chip.w + 10;
+      }
+      y += 48;
+    }
+    y -= 10;
+  }
+
+  // Ingredients (grouped cleanly into rounded panel slices per page)
+  var ingPad = 34;
+  var ingInnerW = CW - ingPad * 2;
+  var ingNameMaxW = Math.floor(ingInnerW * 0.66) - 24;
+  var ingRows = ings.map(function(ing) {
+    ctx.font = '500 29px ' + FONT_BODY;
+    var nLines = rcWrapText(ctx, ing.name || '', ingNameMaxW);
+    var qtyTxt = fmt((ing.qty || 0) * scale, ing.unit || '');
+    var rowH = Math.max(44, nLines.length * 38) + 20;
+    return { lines: nLines, qty: qtyTxt, height: rowH };
+  });
+
+  if (y + 34 + 180 > MAX_Y) newPage(true);
+  y += 34;
+
+  function drawIngSlice(startIdx, isFirst) {
+    var hdrH = isFirst ? 60 : 42;
+    var availH = MAX_Y - y - ingPad * 2 - hdrH;
+    var endIdx = startIdx;
+    var rowsH = 0;
+    if (!ingRows.length) {
+      rowsH = 50;
+    } else {
+      while (endIdx < ingRows.length) {
+        var rh = ingRows[endIdx].height;
+        if (endIdx > startIdx && rowsH + rh > availH) break;
+        rowsH += rh;
+        endIdx++;
+      }
+    }
+    var boxH = ingPad + hdrH + rowsH + ingPad - 8;
+    rcRoundRectPath(ctx, PAD, y, CW, boxH, 22);
+    ctx.fillStyle = t.panelBg;
+    ctx.fill();
+    ctx.strokeStyle = t.panelBorder;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    var iy = y + ingPad;
+    ctx.font = '800 24px ' + FONT_DISP;
+    ctx.fillStyle = t.ink;
+    ctx.textBaseline = 'top';
+    ctx.textAlign = 'left';
+    ctx.fillText(isFirst ? 'INGREDIENTS' : 'INGREDIENTS (CONT.)', PAD + ingPad, iy);
+    if (isFirst) {
+      ctx.font = '600 22px ' + FONT_BODY;
+      ctx.fillStyle = t.ink3;
+      ctx.textAlign = 'right';
+      ctx.fillText(ings.length + (ings.length === 1 ? ' item' : ' items'), PAD + CW - ingPad, iy + 2);
+      ctx.textAlign = 'left';
+    }
+    iy += 36;
+    rcRoundRectPath(ctx, PAD + ingPad, iy, 64, 4, 2);
+    ctx.fillStyle = t.accent;
+    ctx.fill();
+    iy += hdrH - 36;
+
+    if (!ingRows.length) {
+      ctx.font = '400 26px ' + FONT_BODY;
+      ctx.fillStyle = t.ink3;
+      ctx.fillText('No ingredients listed.', PAD + ingPad, iy + 8);
+    } else {
+      for (var i = startIdx; i < endIdx; i++) {
+        var row = ingRows[i];
+        var textTop = iy + 10;
+        ctx.beginPath();
+        ctx.arc(PAD + ingPad + 6, textTop + 17, 5, 0, Math.PI * 2);
+        ctx.fillStyle = t.accent;
+        ctx.fill();
+
+        ctx.font = '500 29px ' + FONT_BODY;
+        ctx.fillStyle = t.ink;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        for (var nl = 0; nl < row.lines.length; nl++) {
+          ctx.fillText(row.lines[nl], PAD + ingPad + 24, textTop + nl * 38);
+        }
+        if (row.qty) {
+          ctx.font = '700 27px ' + FONT_DISP;
+          ctx.fillStyle = t.accentText;
+          ctx.textAlign = 'right';
+          ctx.fillText(row.qty, PAD + CW - ingPad, textTop + 1);
+          ctx.textAlign = 'left';
+        }
+        iy += row.height;
+        if (i < endIdx - 1) {
+          ctx.strokeStyle = t.divider;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(PAD + ingPad, iy);
+          ctx.lineTo(PAD + CW - ingPad, iy);
+          ctx.stroke();
+        }
+      }
+    }
+    y += boxH;
+    return endIdx;
+  }
+
+  if (!ingRows.length) {
+    drawIngSlice(0, true);
+  } else {
+    var ingIdx = 0;
+    var firstIngSlice = true;
+    while (ingIdx < ingRows.length) {
+      if (!firstIngSlice) newPage(true);
+      ingIdx = drawIngSlice(ingIdx, firstIngSlice);
+      firstIngSlice = false;
+    }
+  }
+
+  // Method
+  var stepBadgeD = 48;
+  var stepTextW = CW - stepBadgeD - 24;
+  var stepItems = steps.map(function(st) {
+    ctx.font = '400 29px ' + FONT_BODY;
+    var sLines = rcWrapText(ctx, st || '', stepTextW);
+    return { lines: sLines, height: Math.max(stepBadgeD, sLines.length * 42) };
+  });
+
+  var firstStepH = stepItems.length ? stepItems[0].height : 50;
+  if (y + 38 + 64 + firstStepH > MAX_Y) newPage(true);
+  y += 38;
+  ctx.font = '800 24px ' + FONT_DISP;
+  ctx.fillStyle = t.ink;
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillText('METHOD', PAD, y);
+  y += 36;
+  rcRoundRectPath(ctx, PAD, y, 64, 4, 2);
+  ctx.fillStyle = t.accent;
+  ctx.fill();
+  y += 28;
+
+  if (!stepItems.length) {
+    ctx.font = '400 26px ' + FONT_BODY;
+    ctx.fillStyle = t.ink3;
+    ctx.fillText('No method steps added yet.', PAD, y + 6);
+    y += 50;
+  } else {
+    for (var si = 0; si < stepItems.length; si++) {
+      var stObj = stepItems[si];
+      if (y + stObj.height > MAX_Y) {
+        newPage(true);
+        ctx.font = '800 22px ' + FONT_DISP;
+        ctx.fillStyle = t.ink;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        ctx.fillText('METHOD (CONT.)', PAD, y);
+        y += 34;
+        rcRoundRectPath(ctx, PAD, y, 56, 4, 2);
+        ctx.fillStyle = t.accent;
+        ctx.fill();
+        y += 24;
+      }
+
+      var badgeCX = PAD + stepBadgeD / 2;
+      var badgeCY = y + stepBadgeD / 2;
+      ctx.beginPath();
+      ctx.arc(badgeCX, badgeCY, stepBadgeD / 2, 0, Math.PI * 2);
+      ctx.fillStyle = t.accent;
+      ctx.fill();
+      ctx.font = '700 25px ' + FONT_DISP;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(si + 1), badgeCX, badgeCY + 1);
+
+      ctx.font = '400 29px ' + FONT_BODY;
+      ctx.fillStyle = t.ink2;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      for (var sl = 0; sl < stObj.lines.length; sl++) {
+        ctx.fillText(stObj.lines[sl], PAD + stepBadgeD + 24, y + 3 + sl * 42);
+      }
+      y += stObj.height + 24;
+    }
+  }
+
+  // Notes
+  if (showNotes) {
+    ctx.font = '400 26px ' + FONT_BODY;
+    var noteLines = rcWrapText(ctx, recipe.notes, CW - 56);
+    var noteH = 26 + 30 + 10 + noteLines.length * 38 + 26;
+    if (y + 20 + noteH > MAX_Y) newPage(true);
+    y += 20;
+    rcRoundRectPath(ctx, PAD, y, CW, noteH, 18);
+    ctx.fillStyle = t.noteBg;
+    ctx.fill();
+    ctx.save();
+    rcRoundRectPath(ctx, PAD, y, CW, noteH, 18);
+    ctx.clip();
+    ctx.fillStyle = t.noteBorder;
+    ctx.fillRect(PAD, y, 8, noteH);
+    ctx.restore();
+
+    ctx.font = '800 20px ' + FONT_DISP;
+    ctx.fillStyle = t.noteText;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText("CHEF'S NOTES", PAD + 28, y + 24);
+    ctx.font = '400 26px ' + FONT_BODY;
+    var ny = y + 60;
+    for (var nli = 0; nli < noteLines.length; nli++) {
+      ctx.fillText(noteLines[nli], PAD + 28, ny);
+      ny += 38;
+    }
+  }
+
+  // Stamp footers on every page
+  var srcTxt = rcGetSourceText(recipe);
+  for (var pi = 0; pi < pages.length; pi++) {
+    var fctx = pages[pi].getContext('2d');
+    fctx.strokeStyle = t.divider;
+    fctx.lineWidth = 2;
+    fctx.beginPath();
+    fctx.moveTo(PAD, FOOTER_Y - 26);
+    fctx.lineTo(PAD + CW, FOOTER_Y - 26);
+    fctx.stroke();
+
+    fctx.beginPath();
+    fctx.arc(PAD + 7, FOOTER_Y, 6, 0, Math.PI * 2);
+    fctx.fillStyle = t.accentLight;
+    fctx.fill();
+
+    fctx.font = '600 21px ' + FONT_BODY;
+    fctx.fillStyle = t.ink3;
+    fctx.textBaseline = 'middle';
+    fctx.textAlign = 'left';
+    var leftFoot = 'Made with Mise en Place' + (srcTxt ? ('  ·  ' + srcTxt) : '');
+    fctx.fillText(leftFoot, PAD + 22, FOOTER_Y + 1);
+
+    fctx.textAlign = 'right';
+    fctx.fillText('Page ' + (pi + 1) + ' of ' + pages.length, PAD + CW, FOOTER_Y + 1);
+  }
+
+  return pages;
+}
+
+function rcBase64ToUint8(b64) {
+  var bin = atob(b64);
+  var len = bin.length;
+  var out = new Uint8Array(len);
+  for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function buildPdfFromCanvases(canvases) {
+  var enc = new TextEncoder();
+  var chunks = [];
+  var offset = 0;
+  function pushBytes(u8) {
+    chunks.push(u8);
+    offset += u8.length;
+  }
+  function pushStr(str) {
+    pushBytes(enc.encode(str));
+  }
+
+  var pageCount = canvases.length;
+  var totalObjs = 2 + pageCount * 3;
+  var offsets = new Array(totalObjs + 1);
+
+  pushStr('%PDF-1.4\n');
+  pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+  offsets[1] = offset;
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  var kids = [];
+  for (var k = 0; k < pageCount; k++) kids.push((3 + k * 3) + ' 0 R');
+  offsets[2] = offset;
+  pushStr('2 0 obj\n<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + pageCount + ' >>\nendobj\n');
+
+  var pdfW = 595.28;
+  var pdfH = 841.89;
+
+  for (var i = 0; i < pageCount; i++) {
+    var cv = canvases[i];
+    var dataUrl = cv.toDataURL('image/jpeg', 0.90);
+    var commaIdx = dataUrl.indexOf(',');
+    var jpegBytes = rcBase64ToUint8(dataUrl.slice(commaIdx + 1));
+
+    var pageObjId = 3 + i * 3;
+    var contentObjId = 4 + i * 3;
+    var imgObjId = 5 + i * 3;
+
+    offsets[pageObjId] = offset;
+    pushStr(
+      pageObjId + ' 0 obj\n' +
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pdfW + ' ' + pdfH + '] ' +
+      '/Resources << /XObject << /Im0 ' + imgObjId + ' 0 R >> >> ' +
+      '/Contents ' + contentObjId + ' 0 R >>\nendobj\n'
+    );
+
+    var streamBody = 'q\n' + pdfW + ' 0 0 ' + pdfH + ' 0 0 cm\n/Im0 Do\nQ\n';
+    var streamBytes = enc.encode(streamBody);
+    offsets[contentObjId] = offset;
+    pushStr(contentObjId + ' 0 obj\n<< /Length ' + streamBytes.length + ' >>\nstream\n');
+    pushBytes(streamBytes);
+    pushStr('endstream\nendobj\n');
+
+    offsets[imgObjId] = offset;
+    pushStr(
+      imgObjId + ' 0 obj\n' +
+      '<< /Type /XObject /Subtype /Image /Width ' + cv.width + ' /Height ' + cv.height + ' ' +
+      '/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\nstream\n'
+    );
+    pushBytes(jpegBytes);
+    pushStr('\nendstream\nendobj\n');
+  }
+
+  var xrefOffset = offset;
+  pushStr('xref\n0 ' + (totalObjs + 1) + '\n');
+  pushStr('0000000000 65535 f \n');
+  for (var id = 1; id <= totalObjs; id++) {
+    pushStr(String(offsets[id]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr('trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefOffset + '\n%%EOF\n');
+
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+function rcWaitFontsReady() {
+  if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+  return Promise.race([
+    document.fonts.ready.catch(function() {}),
+    new Promise(function(resolve) { setTimeout(resolve, 350); })
+  ]);
+}
+
+function rcClearPreviewUrl() {
+  if (rexState.pngUrl && rexState.pngUrl.indexOf('blob:') === 0) {
+    try { URL.revokeObjectURL(rexState.pngUrl); } catch (e) {}
+  }
+  rexState.pngUrl = null;
+}
+
+function syncRexControlsUI(recipe) {
+  var themesEl = gr('rex-themes');
+  if (themesEl) {
+    themesEl.querySelectorAll('button[data-theme]').forEach(function(btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-theme') === rexState.theme);
+    });
+  }
+  var baseS = (recipe && recipe.servings) || 4;
+  var srvLbl = gr('rex-servings-lbl');
+  if (srvLbl) {
+    var scale = Math.round((rexState.servings / baseS) * 10) / 10;
+    srvLbl.textContent = 'Serves ' + rexState.servings + (scale !== 1 ? (' (×' + scale + ')') : '');
+  }
+  var photoBtn = gr('rex-opt-photo');
+  if (photoBtn) {
+    photoBtn.style.display = (recipe && recipe.image) ? '' : 'none';
+    photoBtn.classList.toggle('on', !!rexState.includePhoto);
+  }
+  var notesBtn = gr('rex-opt-notes');
+  if (notesBtn) {
+    notesBtn.style.display = (recipe && recipe.notes && String(recipe.notes).trim()) ? '' : 'none';
+    notesBtn.classList.toggle('on', !!rexState.includeNotes);
+  }
+}
+
+function refreshRexPreview() {
+  var r = rec(rexState.recipeId);
+  if (!r) return;
+  syncRexControlsUI(r);
+
+  var seq = ++rexState.renderSeq;
+  var loadingEl = gr('rex-loading');
+  var imgEl = gr('rex-preview-img');
+  if (loadingEl) { loadingEl.style.display = 'block'; loadingEl.textContent = 'Rendering card…'; }
+  if (imgEl) imgEl.style.display = 'none';
+
+  var opts = {
+    theme: rexState.theme,
+    servings: rexState.servings,
+    includePhoto: rexState.includePhoto,
+    includeNotes: rexState.includeNotes
+  };
+
+  rcWaitFontsReady().then(function() {
+    if (seq !== rexState.renderSeq) return;
+    var pngCanvas = renderRecipeCardCanvas(r, opts, rexState.loadedImg);
+    var pdfCanvases = renderRecipePdfCanvases(r, opts, rexState.loadedImg);
+    try {
+      rexState.pdfBlob = buildPdfFromCanvases(pdfCanvases);
+    } catch (e) {
+      rexState.pdfBlob = null;
+    }
+    var finishPreview = function(blob) {
+      if (seq !== rexState.renderSeq) return;
+      rexState.pngBlob = blob;
+      rcClearPreviewUrl();
+      if (blob && typeof URL !== 'undefined' && URL.createObjectURL) {
+        rexState.pngUrl = URL.createObjectURL(blob);
+      } else {
+        rexState.pngUrl = pngCanvas.toDataURL('image/png');
+      }
+      if (imgEl) {
+        imgEl.src = rexState.pngUrl;
+        imgEl.style.display = 'block';
+      }
+      if (loadingEl) loadingEl.style.display = 'none';
+    };
+
+    if (pngCanvas.toBlob) {
+      pngCanvas.toBlob(function(blob) { finishPreview(blob); }, 'image/png');
+    } else {
+      var dataUrl = pngCanvas.toDataURL('image/png');
+      var bin = rcBase64ToUint8(dataUrl.slice(dataUrl.indexOf(',') + 1));
+      finishPreview(new Blob([bin], { type: 'image/png' }));
+    }
+  });
+}
+
+function openRecipeExport(recipeId, servings) {
+  var r = rec(recipeId);
+  if (!r) return;
+  rexState.recipeId = r.id;
+  rexState.servings = (typeof servings === 'number' && servings > 0) ? servings : (r.servings || 4);
+  rexState.includePhoto = !!r.image;
+  rexState.includeNotes = !!(r.notes && String(r.notes).trim());
+  rexState.loadedImg = null;
+  rexState.pngBlob = null;
+  rexState.pdfBlob = null;
+  rcClearPreviewUrl();
+  syncRexControlsUI(r);
+  openM('modal-recipe-export');
+
+  var loadingEl = gr('rex-loading');
+  var imgEl = gr('rex-preview-img');
+  if (loadingEl) { loadingEl.style.display = 'block'; loadingEl.textContent = 'Rendering card…'; }
+  if (imgEl) imgEl.style.display = 'none';
+
+  var seq = ++rexState.renderSeq;
+  rcLoadImage(r.image).then(function(img) {
+    if (seq !== rexState.renderSeq) return;
+    rexState.loadedImg = img;
+    refreshRexPreview();
+  });
+}
+
+function setRexTheme(theme) {
+  if (!RECIPE_CARD_THEMES[theme] || rexState.theme === theme) return;
+  rexState.theme = theme;
+  refreshRexPreview();
+}
+
+function stepRexServings(delta) {
+  var next = rexState.servings + delta;
+  if (next < 1) return;
+  rexState.servings = next;
+  refreshRexPreview();
+}
+
+function toggleRexOpt(key) {
+  if (key === 'photo') rexState.includePhoto = !rexState.includePhoto;
+  if (key === 'notes') rexState.includeNotes = !rexState.includeNotes;
+  refreshRexPreview();
+}
+
+function rcDownloadBlob(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function() {
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }, 5000);
+  showToast('Saved ' + filename);
+}
+
+function rcDeliverFile(blob, filename, mimeType, title, mode) {
+  if (!blob) {
+    showToast('Card is still rendering — try again in a second');
+    return;
+  }
+  if (mode === 'share' && navigator.share) {
+    try {
+      var file = new File([blob], filename, { type: mimeType });
+      if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+        navigator.share({
+          files: [file],
+          title: title,
+          text: title + ' recipe card'
+        }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          rcDownloadBlob(blob, filename);
+        });
+        return;
+      }
+    } catch (e) {}
+  }
+  rcDownloadBlob(blob, filename);
+}
+
+function exportRecipeImage(mode) {
+  var r = rec(rexState.recipeId);
+  if (!r) return;
+  var filename = rcSlug(r.name) + '-recipe-card.png';
+  rcDeliverFile(rexState.pngBlob, filename, 'image/png', r.name || 'Recipe', mode);
+}
+
+function exportRecipePdf(mode) {
+  var r = rec(rexState.recipeId);
+  if (!r) return;
+  if (!rexState.pdfBlob) {
+    try {
+      var pdfCanvases = renderRecipePdfCanvases(r, {
+        theme: rexState.theme,
+        servings: rexState.servings,
+        includePhoto: rexState.includePhoto,
+        includeNotes: rexState.includeNotes
+      }, rexState.loadedImg);
+      rexState.pdfBlob = buildPdfFromCanvases(pdfCanvases);
+    } catch (e) {
+      showToast('Could not build PDF');
+      return;
+    }
+  }
+  var filename = rcSlug(r.name) + '-recipe-card.pdf';
+  rcDeliverFile(rexState.pdfBlob, filename, 'application/pdf', r.name || 'Recipe', mode);
 }
 
 // ADD MEAL MODAL
@@ -8491,6 +9827,92 @@ function executeNaturalCommand(rawText){
 
   // C. Shopping Extras
   var isShop=/^(buy|need|get|pick up|add)\s+/i.test(text)||/to (shopping|list)/i.test(text);
+      return;
+    }else{
+      var errMsg='❓ Could not find "'+cleaned+'" in stock. Tap Stock to add it or speak "Add '+cleaned+' to stock".';
+      showToast('Could not find stock item matching "'+cleaned+'"');
+      setNlFeedback('error',errMsg);
+      return;
+    }
+  }
+
+  // B. Stock Addition / Restock
+  var isAddStock=/(to freezer|to cupboard|to pantry|to snack|to stock|into freezer|into cupboard)/i.test(text)||/^(add|restock|bought|stock up on|freeze)\s+/i.test(text);
+  if(isAddStock){
+    var targetSec='snack';
+    if(text.indexOf('freezer')>=0||text.indexOf('freeze')>=0)targetSec='freezer';
+    else if(text.indexOf('cupboard')>=0||text.indexOf('meal')>=0)targetSec='meal';
+    else if(text.indexOf('baby')>=0)targetSec='baby';
+
+    var addClean=text.replace(/^(add|restock|bought|stock up on|freeze|store)\s+/i,'')
+                     .replace(/\s+(to freezer|to cupboard|to pantry|to snack|to stock|into freezer|into cupboard)$/i,'').trim();
+    var addQtyMatch=addClean.match(/^(\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)\s+/i);
+    var addQty=1;
+    if(addQtyMatch){
+      addQty=parseWordNumber(addQtyMatch[1]);
+      addClean=addClean.slice(addQtyMatch[0].length).trim();
+    }
+    addClean=addClean.replace(/^(packs? of|bars? of|cans? of|tins? of|bottles? of)\s+/i,'').trim();
+
+    var existingMatches=findSimilarStockItems(addClean);
+    if(existingMatches.length){
+      var exItem=existingMatches[0];
+      var matchedAddVar=null;
+      if(exItem.variants && exItem.variants.length){
+        var alLower=addClean.toLowerCase();
+        matchedAddVar=exItem.variants.find(function(v){
+          var vl=v.name.toLowerCase();
+          return alLower.indexOf(vl)>=0 || vl.indexOf(alLower)>=0;
+        });
+      }
+      if(matchedAddVar){
+        stockVariantQty(exItem.id, matchedAddVar.id, addQty, 'Restocked');
+        recordFrequentCommand('add '+addQty+' '+exItem.name+' - '+matchedAddVar.name+' to stock');
+        var msg='✓ Added '+addQty+' × '+exItem.name+' ('+matchedAddVar.name+', '+(exItem.qty+addQty)+' in '+stockSectionName(exItem.section)+')';
+        showToast(msg,function(){
+          stockVariantQty(exItem.id, matchedAddVar.id, -addQty, 'Undo');
+        });
+        setNlFeedback('success',msg,function(){
+          stockVariantQty(exItem.id, matchedAddVar.id, -addQty, 'Undo');
+        });
+        return;
+      }
+      stockQty(exItem.id,addQty,'Restocked');
+      recordFrequentCommand('add '+addQty+' '+exItem.name+' to stock');
+      var newTotal=exItem.qty+addQty;
+      var msg='✓ Added '+addQty+' × '+exItem.name+' ('+newTotal+' in '+stockSectionName(exItem.section)+')';
+      showToast(msg,function(){
+        stockQty(exItem.id,-addQty,'Undo');
+      });
+      setNlFeedback('success',msg,function(){
+        stockQty(exItem.id,-addQty,'Undo');
+      });
+      return;
+    }else{
+      var newStItem=normaliseStockItem({
+        id:newId('stock'),
+        name:addClean.charAt(0).toUpperCase()+addClean.slice(1),
+        section:targetSec,
+        qty:addQty,
+        type:'staple',
+        updatedAt:Date.now(),
+        updatedBy:fbCfg.who||'Someone'
+      });
+      stockItems.push(newStItem);
+      persist('stockItems',{type:'update',item:newStItem});
+      recordFrequentCommand('add '+addQty+' '+newStItem.name+' to stock');
+      renderStock();renderDashboard();
+      var msg='✓ Created '+newStItem.name+' ('+addQty+' in '+stockSectionName(targetSec)+')';
+      showToast(msg);
+      setNlFeedback('success',msg,function(){
+        deleteStockItem(newStItem.id);
+      });
+    }
+    return;
+  }
+
+  // C. Shopping Extras
+  var isShop=/^(buy|need|get|pick up|add)\s+/i.test(text)||/to (shopping|list)/i.test(text);
   if(isShop||text.indexOf(',')>=0||text.indexOf(' and ')>=0){
     var shopClean=text.replace(/^(buy|need|get|pick up|add)\s+/i,'')
                       .replace(/\s+(to shopping|to list|to the shopping list)$/i,'').trim();
@@ -8566,7 +9988,6 @@ function renderDashboard(){
   renderActionList(gr('dash-actions'));
   renderConsolidatedRestock(gr('dash-restock-needs'));
   renderMiniStock(gr('dash-recent-stock'),stockItems.map(normaliseStockItem).sort(function(a,b){return b.updatedAt-a.updatedAt;}).slice(0,5),'No stock added yet');
-  renderFrequentCommandChips();
   renderActivityFeed(gr('dash-activity'));
 }
 
